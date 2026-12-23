@@ -4,7 +4,7 @@ import SelectedWork from "../components/SelectedWork";
 
 export default function Home() {
   return (
-    <ContainerBlock title="Ned Lane | Software engineering student" description="Brisbane engineering student working on autonomous vehicle software, networking and developer tools. Seeking ongoing part-time engineering work.">
+    <ContainerBlock title="Ned Lane | Software engineering student" description="Brisbane software engineering student building localisation, control and firmware for an autonomous race car. Looking for part-time or internship work in robotics.">
       <Hero />
       <SelectedWork />
     </ContainerBlock>

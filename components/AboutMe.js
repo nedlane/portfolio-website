@@ -28,6 +28,16 @@ export default function AboutMe() {
             </aside>
             <div className="md:col-span-2">
               {userData.about.description.map((paragraph) => <p key={paragraph} className="text-xl leading-relaxed text-gray-700 dark:text-gray-300 mb-6">{paragraph}</p>)}
+              <div className="grid sm:grid-cols-2 gap-6 sm:gap-10 items-center mb-10">
+                <p className="text-xl leading-relaxed text-gray-700 dark:text-gray-300">{userData.about.music}</p>
+                <figure>
+                  <img src={userData.avatarUrl} alt="Ned Lane playing music" width="1024" height="683" className="w-full h-auto shadow" />
+                  <figcaption className="flex items-center gap-3 mt-4 font-mono">
+                    <svg aria-hidden="true" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fillRule="evenodd" d="M4.854 1.146a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 .708.708L4 2.707V12.5A2.5 2.5 0 0 0 6.5 15h8a.5.5 0 0 0 0-1h-8A1.5 1.5 0 0 1 5 12.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4z" /></svg>
+                    Playing music
+                  </figcaption>
+                </figure>
+              </div>
               <h2 className="bg-purple-500 text-3xl rounded-md px-2 py-1 inline-block font-bold text-white mt-4">Tools I use</h2>
               <ul className="flex flex-wrap gap-x-6 gap-y-4 mt-8 text-lg font-mono" aria-label="Technical skills">
                 {userData.skills.map((skill) => <li key={skill}>{skill}</li>)}
