@@ -1,12 +1,12 @@
 .layout { display: grid; gap: 48px; margin-top: 32px; }
-.story { max-width: 36em; }
+.story { max-width: 36em; text-wrap: pretty; }
 .story p + p { margin-top: 1.1em; }
 .aside { display: grid; align-content: start; gap: 40px; }
 .aside p { max-width: 34em; margin: 10px 0 18px; }
 .skills { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-weight: 600; }
 .music { margin-top: 64px; }
 .music img { display: block; width: 100%; height: auto; }
-.music figcaption { margin-top: 14px; font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+.music figcaption { margin-top: 14px; font-size: 1.375rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
 
 @media (min-width: 600px) {
   .layout { margin-top: 48px; }

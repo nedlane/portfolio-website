@@ -1,5 +1,5 @@
-.layout { display: grid; gap: 40px; margin-top: 32px; }
-.lead { max-width: 30em; margin-top: 8px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 32px; }
+.lead { max-width: 30em; margin-top: 8px; text-wrap: balance; }
 .details { margin-top: 24px; }
 .details li { padding: 6px 0; }
 
@@ -27,6 +27,7 @@
   color: var(--ground);
   font-size: 1.0625rem;
   font-weight: 600;
+  line-height: 1.5;
 }
 .form button[type="submit"]:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 

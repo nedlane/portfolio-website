@@ -1,4 +1,4 @@
-.list { display: grid; gap: 48px; margin-top: 36px; }
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 36px; }
 .year { width: max-content; padding: 0 10px; border: 2px solid var(--ink); border-radius: 3px; font-weight: 600; line-height: 28px; }
 .upcoming .year { border-style: dashed; }
 .list h2, .education > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }

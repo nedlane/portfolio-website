@@ -11,7 +11,7 @@
   .work p { margin-bottom: 28px; font-size: 1.625rem; }
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1080px) and (min-width: 48em) {
   .tools { display: grid; grid-template-columns: 242px 1fr; column-gap: 48px; padding-top: 130px; }
   .items { margin-top: 0; }
   .items p { font-size: 1.125rem; }

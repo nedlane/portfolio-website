@@ -11,7 +11,7 @@ export default function Footer() {
         <li><a className="link" href={userData.socialLinks.linkedin}>LinkedIn</a></li>
         <li><a className="link" href={userData.socialLinks.instagram}>Instagram</a></li>
       </ul>
-      <p>&copy; {userData.name} {new Date().getFullYear()}</p>
+      <p>&copy; {userData.name}</p>
     </footer>
   );
 }

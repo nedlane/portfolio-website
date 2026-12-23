@@ -15,7 +15,9 @@
 .nav {
   order: 3;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  column-gap: 10px;
   width: 100%;
 }
 

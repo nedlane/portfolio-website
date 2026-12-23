@@ -20,7 +20,7 @@
 .opening { padding-top: 14px; }
 
 .headline {
-  font-size: clamp(2.5rem, 11.6vw, 4.5rem);
+  font-size: clamp(min(2.5rem, 12.5vw), 11.6vw, 4.5rem);
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -147,7 +147,7 @@
   .text p { margin-top: 12px; font-size: 1.1875rem; }
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1080px) and (min-width: 48em) {
   .opening, .ribbon, .control, .stage {
     --head: clamp(4.2rem, 6.25vw, 5.25rem);
     --row: calc(var(--head) * 1.02); /* one sensor beside each headline line */
@@ -181,6 +181,11 @@
   .can li { left: 286px; }
   .can li:nth-child(1) { top: calc(var(--fork) * -1 + var(--line) / 2); }
   .can li:nth-child(2) { top: calc(var(--fork) + var(--line) / 2); }
+}
+
+/* high-contrast mode replaces backgrounds, so draw these in the text colour */
+@media (forced-colors: active) {
+  .fromLeft::after, .fromRight::after, .tee { background: CanvasText; }
 }
 
 /* one load moment: the signal leaves the sensors and reaches the estimator */

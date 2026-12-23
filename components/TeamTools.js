@@ -15,7 +15,7 @@ export default function TeamTools() {
             <div key={item.title}>
               <h3 className="section-title">{item.title}</h3>
               <p>{item.description}</p>
-              {item.link && <a className="link" href={item.link} aria-label={`View ${item.title} on GitHub`}>View on GitHub</a>}
+              {item.link && <a className="link" href={item.link} aria-label={`View on GitHub: ${item.title}`}>View on GitHub</a>}
             </div>
           ))}
         </div>
