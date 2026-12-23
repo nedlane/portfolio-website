@@ -1,0 +1,31 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 72px 0 40px;
+}
+
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.footer li a {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+.footer p {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 419px) {
+  .footer li:first-child { width: 100%; }
+}
+
+@media (min-width: 1080px) {
+  .footer { padding: 120px 0 56px; }
+}

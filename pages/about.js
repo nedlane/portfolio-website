@@ -4,7 +4,7 @@ import AboutMe from "../components/AboutMe";
 
 export default function about() {
   return (
-    <ContainerBlock>
+    <ContainerBlock title="About - Ned Lane">
       <AboutMe />
     </ContainerBlock>
   );

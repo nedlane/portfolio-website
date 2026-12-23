@@ -9,13 +9,13 @@ export default function ContainerBlock({ children, ...customMeta }) {
   const router = useRouter();
   const meta = {
     title: `Ned Lane | ${userData.designation}`,
-    description: `Brisbane software engineering student at UQ. Explore my developer tools, web applications and work on autonomous racecars.`,
+    description: "Brisbane software engineering student building localisation, control and firmware for an autonomous race car. Looking for part-time or internship work in robotics.",
     image: `${userData.siteUrl}/avatar.jpg`,
     type: "website",
     ...customMeta,
   };
   return (
-    <div>
+    <>
       <Head>
         <title>{meta.title}</title>
         <meta name="robots" content="follow, index" />
@@ -37,11 +37,12 @@ export default function ContainerBlock({ children, ...customMeta }) {
           <meta property="article:published_time" content={meta.date} />
         )}
       </Head>
-      <main className="dark:bg-gray-800 w-full">
+      <a className="skip-link" href="#content">Skip to content</a>
+      <div className="page">
         <Navbar />
-        <div>{children}</div>
+        <main id="content">{children}</main>
         <Footer />
-      </main>
-    </div>
+      </div>
+    </>
   );
 }

@@ -8,9 +8,7 @@ const userData = {
   address: "Brisbane, Queensland, Australia",
   siteUrl: "https://www.nedlane.com",
   hero: {
-    headline: "I build software for",
-    highlight: "autonomous race cars",
-    highlightColor: "#049EBD",
+    headline: "I build software for autonomous race cars",
     intro: "Software engineering student at UQ and incoming Autonomous Vehicle Technical Director at UQ Racing. Looking for part-time or internship work in robotics, autonomy or embedded software in Brisbane.",
   },
   skills: ["C++", "Python", "Rust", "TypeScript", "ROS 2", "CUDA", "CAN", "MoTeC M1", "Linux", "Docker", "Git"],
@@ -31,8 +29,6 @@ const userData = {
     ],
     music: "Outside engineering, I play music.",
     opportunities: "I'm looking for part-time or internship work in Brisbane in robotics, autonomy or embedded software. I'm available two days a week during semester, with up to three by arrangement.",
-    currentProject: "autonomous race cars 🏎️",
-    currentProjectUrl: "https://uqracing.com",
   },
   experience: [
     {

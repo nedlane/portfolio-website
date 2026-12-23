@@ -1,0 +1,21 @@
+.layout { display: grid; gap: 48px; margin-top: 32px; }
+.story { max-width: 36em; }
+.story p + p { margin-top: 1.1em; }
+.aside { display: grid; align-content: start; gap: 40px; }
+.aside p { max-width: 34em; margin: 10px 0 18px; }
+.skills { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-weight: 600; }
+.music { margin-top: 64px; }
+.music img { display: block; width: 100%; height: auto; }
+.music figcaption { margin-top: 14px; font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+
+@media (min-width: 600px) {
+  .layout { margin-top: 48px; }
+  .story { font-size: 1.1875rem; }
+}
+
+@media (min-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 80px; margin-top: 64px; }
+  .story { font-size: 1.25rem; }
+  .music { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: 80px; margin-top: 88px; }
+  .music figcaption { margin: 0; font-size: 1.625rem; }
+}

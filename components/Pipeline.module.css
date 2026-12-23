@@ -1,0 +1,193 @@
+/* The page is the car's software, drawn as one line: three sensor wires join
+   at the position estimator and one line runs on to the steering motor and ECU.
+   On narrow screens the line folds around the text. From 1080px it opens out. */
+.opening,
+.ribbon,
+.control,
+.stage {
+  --wire: 3px;
+  --pitch: 5px;
+  --line: calc(var(--pitch) * 2 + var(--wire));
+  --bend: 30px;
+  --indent: 48px;
+  --row: 42px;
+  --step: 54px;
+  --head-length: 15px;
+  --head-width: 26px;
+}
+
+/* opening copy */
+.opening { padding-top: 14px; }
+
+.headline {
+  font-size: clamp(2.5rem, 11.6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.intro { margin-top: 14px; max-width: 34em; }
+.actions { margin-top: 18px; }
+
+/* nodes */
+.node {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  width: max-content;
+  padding: 0 10px;
+  border: 2px solid;
+  border-radius: 3px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.software { border-color: var(--label-edge); background: var(--label); color: var(--label-ink); }
+.hardware { border-color: var(--ink); background: var(--ground); }
+.node.onRun { position: absolute; top: calc(var(--line) / 2); left: var(--indent); transform: translateY(-50%); }
+
+/* arrowheads: ::before clears the line, ::after draws the head */
+.fromLeft::before, .fromLeft::after, .fromRight::before, .fromRight::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--head-width) / 2);
+  width: var(--head-length);
+  height: var(--head-width);
+  background: var(--ground);
+}
+
+.fromLeft::before, .fromLeft::after { right: calc(100% + 2px); }
+.fromRight::before, .fromRight::after { left: calc(100% + 2px); }
+.fromLeft::after { background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.fromRight::after { background: var(--ink); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+
+/* sensor wires, each nested inside the one before it */
+.wire { position: absolute; border: 0 solid var(--c); }
+.sensors { position: relative; height: calc(var(--row) * 3 + 6px); margin-top: 18px; }
+.sensors li { display: flex; align-items: center; height: var(--row); }
+
+.sensors .wire {
+  top: calc((var(--i) + 0.5) * var(--row) - var(--wire) / 2);
+  right: calc(var(--i) * var(--pitch));
+  bottom: 0;
+  left: 20px;
+  border-top-width: var(--wire);
+  border-right-width: var(--wire);
+  border-top-right-radius: calc(var(--bend) - var(--i) * var(--pitch));
+}
+
+.ribbon { position: relative; height: 46px; }
+
+.ribbon .wire {
+  top: -1px;
+  right: calc(var(--i) * var(--pitch));
+  bottom: calc(var(--i) * var(--pitch));
+  left: calc(var(--indent) + 20px);
+  border-right-width: var(--wire);
+  border-bottom-width: var(--wire);
+  border-bottom-right-radius: calc(var(--bend) - var(--i) * var(--pitch));
+}
+
+/* stages: each overlaps the one above by one line width, so the line is unbroken */
+.stage { position: relative; margin-top: calc(var(--line) * -1); }
+.stage::before, .stage::after { content: ""; position: absolute; border: 0 solid var(--ink); }
+
+.bendsLeft::before {
+  top: 0; bottom: 50%; left: 0; right: var(--top-end, var(--bend));
+  border-top-width: var(--line); border-left-width: var(--line); border-top-left-radius: var(--bend);
+}
+
+.bendsLeft::after {
+  top: 50%; bottom: 0; left: 0; right: var(--bottom-end, var(--bend));
+  border-bottom-width: var(--line); border-left-width: var(--line); border-bottom-left-radius: var(--bend);
+}
+
+.bendsRight::before {
+  inset: 0 0 0 var(--bend);
+  border-width: var(--line) var(--line) var(--line) 0;
+  border-radius: 0 var(--bend) var(--bend) 0;
+}
+
+.estimator { --top-end: calc(100% - var(--indent) - 40px); }
+.planning { height: 82px; }
+.following { --bottom-end: calc(100% - var(--indent) - 40px); }
+
+.text { padding: 34px 0 48px var(--indent); }
+.text h2 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.text p { margin-top: 8px; max-width: 34em; text-wrap: pretty; }
+
+/* the CAN interface drives two outputs */
+.can { height: calc(var(--step) * 2 + var(--line) + 14px); }
+
+.bus {
+  position: absolute; top: 0; right: 0; left: calc(var(--indent) + 40px);
+  height: calc(var(--step) * 2 + var(--line));
+  border: 0 solid var(--ink);
+  border-width: var(--line) var(--line) var(--line) 0;
+  border-radius: 0 var(--bend) var(--bend) 0;
+}
+
+.tee { position: absolute; top: var(--step); right: 4px; left: calc(var(--indent) + 40px); height: var(--line); background: var(--ink); }
+.can li { position: absolute; left: var(--indent); transform: translateY(-50%); }
+.can li:nth-child(1) { top: calc(var(--step) + var(--line) / 2); }
+.can li:nth-child(2) { top: calc(var(--step) * 2 + var(--line) / 2); }
+.can li .node { display: block; }
+
+@media (min-width: 600px) {
+  .opening, .ribbon, .control, .stage { --wire: 4px; --pitch: 6px; --bend: 40px; --indent: 64px; --row: 52px; --step: 64px; --head-length: 18px; --head-width: 30px; }
+  .opening { padding-top: 48px; }
+  .intro { margin-top: 24px; font-size: 1.25rem; }
+  .actions { margin-top: 28px; }
+  .sensors { margin-top: 48px; }
+  .node { padding: 0 12px; font-size: 1.0625rem; line-height: 32px; }
+  .planning { height: 112px; }
+  .text { padding: 48px 0 64px var(--indent); }
+  .text p { margin-top: 12px; font-size: 1.1875rem; }
+}
+
+@media (min-width: 1080px) {
+  .opening, .ribbon, .control, .stage {
+    --head: clamp(4.2rem, 6.25vw, 5.25rem);
+    --row: calc(var(--head) * 1.02); /* one sensor beside each headline line */
+    --bend: 56px;
+    --indent: 80px;
+  }
+  .opening { display: grid; grid-template-columns: minmax(0, 1fr) 420px; column-gap: 48px; padding-top: 64px; }
+  .headline { font-size: var(--head); }
+  .sensors { height: auto; margin-top: 0; }
+  .ribbon { height: 84px; }
+  .text { padding: 48px 0 88px var(--indent); }
+  .text p { font-size: 1.25rem; }
+  .estimator { --bottom-end: 440px; }
+
+  .control { position: relative; display: grid; grid-template-columns: 290px 1fr 480px; margin-top: calc(var(--line) * -1); }
+  .control .stage { height: auto; margin-top: 0; }
+  .control .stage::before, .control .stage::after { content: none; }
+  .following .node.onRun, .can .node.onRun { left: 0; }
+  .following .text { width: calc(100% + 150px); padding: 48px 0 0; }
+  .fromLeftWide::before, .fromLeftWide::after { right: calc(100% + 2px); left: auto; }
+  .fromLeftWide::after { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+  .can { --fork: 64px; }
+  .tee { top: 0; right: auto; left: 60px; width: 160px; }
+  .bus {
+    top: calc(var(--fork) * -1); right: auto; left: 210px;
+    width: 60px; height: calc(var(--fork) * 2 + var(--line));
+    border-width: var(--line) 0 var(--line) var(--line);
+    border-radius: 40px 0 0 40px;
+  }
+  .can li { left: 286px; }
+  .can li:nth-child(1) { top: calc(var(--fork) * -1 + var(--line) / 2); }
+  .can li:nth-child(2) { top: calc(var(--fork) + var(--line) / 2); }
+}
+
+/* one load moment: the signal leaves the sensors and reaches the estimator */
+@media (prefers-reduced-motion: no-preference) {
+  .sensors .wire { animation: run 700ms cubic-bezier(0.5, 0, 0.2, 1) calc(var(--i) * 90ms) both; }
+  .ribbon .wire { animation: gather 600ms cubic-bezier(0.3, 0, 0.2, 1) 620ms both; }
+}
+
+@keyframes run { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes gather { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
