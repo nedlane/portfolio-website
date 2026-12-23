@@ -29,7 +29,7 @@ const userData = {
       "I also build tools for the team's engineers: an open-source toolchain for MoTeC M1 scripts, the workshop network, the CI runner and the team website.",
       "I've been the team's Occupational Health and Safety Lead since 2025 and Business Lead in 2026, so I own most of its risk assessments and manage sponsorship and events.",
     ],
-    music: "Outside engineering, I play saxophone.",
+    music: "Outside engineering, I play music.",
     opportunities: "I'm looking for part-time or internship work in Brisbane in robotics, autonomy or embedded software. I'm available two days a week during semester, with up to three by arrangement.",
     currentProject: "autonomous race cars 🏎️",
     currentProjectUrl: "https://uqracing.com",
