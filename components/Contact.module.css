@@ -1,8 +1,19 @@
-.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 32px; }
-.lead { max-width: 30em; margin-top: 8px; text-wrap: balance; }
-.details { margin-top: 24px; }
-.details li { padding: 3px 0; }
+/* The car waits on the track behind the page. Dark in both themes, like the home page. */
+.world { --ink: #fff; --ground: #0d1218; --field: rgb(8 12 18 / 0.72); position: relative; --sky: #21242e; background: var(--sky); color: #fff; color-scheme: dark; }
+:global(.dark) .world { --sky: #0b1118; }
+.world :focus-visible { outline-color: #fff; }
+.scene { position: absolute; top: 0; left: 0; right: 0; height: calc(256px + 88vw); background: url("/track/contact-phone-day.webp") center bottom / 100% auto no-repeat; }
+:global(.dark) .scene { background-image: url("/track/contact-phone-night.webp"); }
+.scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(transparent, var(--sky)); }
+.layout { position: relative; }
+.words { min-height: calc(256px + 88vw); padding: 104px var(--gutter) 0; }
+.words h1 { font-size: clamp(2.125rem, 10vw, 3.4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+.lead { max-width: 24em; margin-top: 12px; line-height: 1.4; text-wrap: balance; }
+.details { margin-top: 8px; }
+.details li { padding: 1px 0; }
 .details a { display: inline-block; padding: 5px 0; }
+.email { font-size: 1.375rem; letter-spacing: -0.01em; }
+.form { padding: 8px var(--gutter) 48px; }
 
 /* Colours and spacing for the form. Its fields and submit logic live in Contact.js. */
 .form form { padding: 0; border-radius: 0; background: none; }
@@ -22,10 +33,10 @@
   width: auto;
   margin: 4px 0 0;
   padding: 0.5625rem 1.125rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--label);
   border-radius: 5px;
-  background: var(--ink);
-  color: var(--ground);
+  background: var(--label);
+  color: var(--label-ink);
   font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.5;
@@ -33,7 +44,59 @@
 .form button[type="submit"]:disabled { opacity: 0.6; cursor: default; }
 .form button[type="submit"]:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
-@media (min-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 5rem; margin-top: 4rem; }
-  .lead, .details { font-size: 1.1875rem; }
+@media (min-width: 600px) {
+  .scene { height: 700px; background-image: url("/track/contact-day.webp"); background-position: 8% bottom; background-size: cover; }
+  :global(.dark) .scene { background-image: url("/track/contact-night.webp"); }
+  .words { min-height: 680px; padding-top: 7rem; }
+}
+
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
+  .scene { position: fixed; bottom: 0; height: 100vh; height: 100lvh; background-image: url("/track/contact-day.webp"); background-position: 34% bottom; background-size: cover; }
+  :global(.dark) .scene { background-image: url("/track/contact-night.webp"); }
+  /* Shade under the form, so its labels never sit on a bright patch of track. */
+  .scene::after { top: 0; left: 40%; height: auto; background: linear-gradient(90deg, transparent, rgb(8 12 18 / 0.72) 45%, rgb(8 12 18 / 0.8)); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; min-height: 100vh; min-height: 100svh; padding: 0 var(--side); }
+  .words { min-height: 0; padding: 8.5rem 0 0; }
+  .words h1 { font-size: clamp(2.5rem, 4.6vw, 4.5rem); }
+  .lead { margin-top: 1rem; font-size: 1.1875rem; }
+  .details { margin-top: 1.25rem; font-size: 1.1875rem; }
+  .email { font-size: clamp(1.5rem, 2.2vw, 2.125rem); }
+  .form { align-self: center; padding: 7rem 0 4rem; }
+  .form textarea { min-height: 11rem; }
+}
+
+/* Short windows: keep the words up in the sky, clear of the car. */
+@media (min-width: 900px) and (max-height: 760px) {
+  .words { padding-top: 5.75rem; }
+  .words h1 { font-size: clamp(2rem, 3.2vw, 2.75rem); }
+  .lead { max-width: none; margin-top: 0.5rem; font-size: 1.0625rem; }
+  .details { margin-top: 0.5rem; font-size: 1.0625rem; }
+  .email { font-size: 1.5rem; }
+  .form { padding: 5.5rem 0 2rem; }
+  .form textarea { min-height: 7rem; }
+}
+
+@media (min-width: 900px) and (max-height: 600px) {
+  .words { padding-top: 4.75rem; }
+  .words h1 { font-size: 2rem; }
+  .lead { margin-top: 0.25rem; }
+  .details { margin-top: 0; }
+  .details a { padding: 2px 0; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .layout { gap: 2rem; }
+  .words { position: sticky; top: 0; align-self: start; padding-top: 4.75rem; }
+  .words h1 { font-size: 1.75rem; }
+  .lead { display: none; }
+  .details { margin-top: 0.5rem; font-size: 1rem; }
+  .email { font-size: 1.25rem; }
+  .form { padding: 4.75rem 0 2rem; }
+  .form textarea { min-height: 0; }
+}
+
+/* Super-ultrawide: show the whole picture and let its sides fade into the dark. */
+@media (min-width: 900px) and (min-aspect-ratio: 5/2) and (min-height: 501px) {
+  .scene { background-image: linear-gradient(90deg, var(--sky) calc(50% - 118vh), transparent calc(50% - 80vh), transparent calc(50% + 80vh), var(--sky) calc(50% + 118vh)), url("/track/contact-day.webp"); background-position: center bottom; background-size: cover, auto 100%; }
+  :global(.dark) .scene { background-image: linear-gradient(90deg, var(--sky) calc(50% - 118vh), transparent calc(50% - 80vh), transparent calc(50% + 80vh), var(--sky) calc(50% + 118vh)), url("/track/contact-night.webp"); }
 }

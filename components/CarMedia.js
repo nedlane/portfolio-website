@@ -4,7 +4,7 @@ import styles from "./CarMedia.module.css";
 const isVideo = (src) => /\.(mp4|webm)$/i.test(src);
 
 // A photo or a silent clip of the car. Clips play only on screen, and never with reduced motion.
-export default function CarMedia({ item, className = "", fill = false, children }) {
+export default function CarMedia({ item, className = "", fill = false, first = false, children }) {
   const video = useRef(null);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function CarMedia({ item, className = "", fill = false, children 
           <source src={item.src} />
         </video>
       ) : (
-        <img src={item.src} srcSet={item.small && `${item.small} 800w, ${item.src} 2000w`} sizes={fill ? "100vw" : "(min-width: 900px) 34vw, 100vw"} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+        <img src={item.src} srcSet={item.small && `${item.small} 800w, ${item.src} 2000w`} sizes={fill ? "100vw" : "(min-width: 900px) 34vw, 100vw"} alt={item.alt} width={item.width} height={item.height} loading={first ? "eager" : "lazy"} decoding="async" />
       )}
       {children}
       {item.caption && <figcaption>{item.caption}</figcaption>}

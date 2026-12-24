@@ -72,15 +72,16 @@ export default function Contact() {
   );
   return (
     <>
-      <h1 className="page-title">Contact</h1>
-      <div className={styles.layout}>
-        <div>
-          <h2 className="section-title">Get in touch, let&apos;s talk.</h2>
+      <div className={styles.world}>
+        <div className={styles.scene} aria-hidden="true" />
+        <div className={styles.layout}>
+        <div className={styles.words}>
+          <h1>Get in touch, let&apos;s talk</h1>
           <p className={styles.lead}>
             Fill in the details and I&apos;ll get back to you as soon as I can.
           </p>
           <ul className={styles.details}>
-            <li><a className="link" href={`mailto:${userData.email}`}>{userData.email}</a></li>
+            <li className={styles.email}><a className="link" href={`mailto:${userData.email}`}>{userData.email}</a></li>
             <li><a className="link" href={`tel:${userData.phone.replace(/\s/g, "")}`}>{userData.phone}</a></li>
             <li>{userData.address}</li>
           </ul>
@@ -151,6 +152,7 @@ export default function Contact() {
             message={confirmationData.message}
             success={confirmationData.success}
           />
+        </div>
         </div>
       </div>
     </>
