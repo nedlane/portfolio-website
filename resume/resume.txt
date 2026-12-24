@@ -6,7 +6,7 @@ Software engineering student working across the software that drives an autonomo
 
 ENGINEERING EXPERIENCE
 UQ Racing, Formula SAE team of The University of Queensland | 2025 to present
-Autonomous vehicle software. Incoming Autonomous Vehicle Technical Director for 2027.
+Autonomous Vehicle Technical Director. Work across the car's autonomous software.
 - Planner: led the design of the planner, which finds a drivable path through cones the car hasn't seen before, with separate planners for skidpad and acceleration.
 - Racing line optimiser: led the design of the solver that plans the racing line and speed profile once the first lap closes the map. It checks that the car's footprint clears every cone and falls back to a checked centreline if the solve doesn't finish in time.
 - Follower: led the path follower and its move from Python to C++. It uses pure pursuit steering with speed and per-wheel torque limits, and learns the car's understeer while driving.

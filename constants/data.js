@@ -10,11 +10,11 @@ const userData = {
     "Brisbane software engineering student working across the software for UQ Racing's autonomous car, from path planning to ECU firmware. Looking for part-time or internship work in robotics.",
   hero: {
     headline: "I build software for autonomous race cars",
-    intro: "Software engineering student at UQ, working on UQ Racing's driverless car. Looking for part-time or internship work in Brisbane.",
+    intro: "Software engineering student at UQ and Autonomous Vehicle Technical Director at UQ Racing. Looking for part-time or internship work in Brisbane.",
   },
   skills: ["C++", "Python", "Rust", "TypeScript", "ROS 2", "CUDA", "CAN", "MoTeC M1", "Linux", "Docker", "Git"],
   overview:
-    "To drive a track it has never seen, a car has to find the cones, build a map, plan a path, solve for a faster line, steer it, and know when to stop. At UQ Racing I work with the team on every one of those layers. I've led the planner, the racing line optimiser, the path follower and the redesign of localisation and mapping, and I take over as Autonomous Vehicle Technical Director in 2027.",
+    "To drive a track it has never seen, a car has to find the cones, build a map, plan a path, solve for a faster line, steer it, and know when to stop. I'm the Autonomous Vehicle Technical Director at UQ Racing, and I work with the team on every one of those layers. I've led the planner, the racing line optimiser, the path follower and the redesign of localisation and mapping.",
   // The car's software, in the order the data moves through it.
   stack: [
     { id: "perception", title: "Perception", text: "The LiDAR sweeps the track, and the detector picks the cones out of what comes back. It runs in C++ and CUDA." },
@@ -51,8 +51,8 @@ const userData = {
     title: "I'm a software engineering student at UQ who works on autonomous race cars",
     description: [
       "I study a Bachelor of Engineering (Software) and Master of Engineering (Software) at the University of Queensland, and expect to graduate in July 2029.",
-      "At UQ Racing, the university's Formula SAE team, I work across the software that drives the car. I've led the design of the planner and racing line optimiser, the path follower, the redesign of localisation and mapping, and the rebuild of the steering and ECU interface. I also work with teammates on LiDAR cone detection and the ECU firmware.",
-      "In 2027 I take over as Autonomous Vehicle Technical Director. The part I like best is working out why a robot is wrong about the world.",
+      "I'm the Autonomous Vehicle Technical Director at UQ Racing, the university's Formula SAE team, and I work across the software that drives the car. I've led the design of the planner and racing line optimiser, the path follower, the redesign of localisation and mapping, and the rebuild of the steering and ECU interface. I also work with teammates on LiDAR cone detection and the ECU firmware.",
+      "The part I like best is working out why a robot is wrong about the world.",
       "I also led a rewrite of the team's simulator, and I build tools for its engineers: an open-source toolchain for MoTeC M1 scripts, the workshop network, the CI runner and the team website. I help with the car's wiring harnesses, board design and electrical integration too.",
       "I've been the team's Occupational Health and Safety Lead since 2025 and Business Lead in 2026, so I look after risk assessments, sponsorship and events.",
     ],
@@ -67,11 +67,10 @@ const userData = {
       desc: "Work across the software for the team's autonomous car. Led the design of the planner and racing line optimiser, the path follower, the redesign of localisation and mapping, the rebuild of the steering and ECU interface, and a rewrite of the simulator. Work with teammates on LiDAR cone detection and, since June 2026, the car's ECU firmware. Also help with wiring harnesses, board design and electrical integration.",
     },
     {
-      title: "Incoming Autonomous Vehicle Technical Director",
+      title: "Autonomous Vehicle Technical Director",
       company: "UQ Racing",
-      year: "2027",
+      year: "2026 to present",
       companyLink: "https://uqracing.com",
-      desc: "Appointed for 2027.",
     },
     {
       title: "Business Lead and OHS Lead",

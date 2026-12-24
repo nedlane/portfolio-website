@@ -13,7 +13,7 @@ export default function Experience() {
             <div>
               <h2>{item.title}</h2>
               <p className={styles.company}><a className="link" href={item.companyLink}>{item.company}</a></p>
-              <p className={styles.description}>{item.desc}</p>
+              {item.desc && <p className={styles.description}>{item.desc}</p>}
             </div>
           </li>
         ))}
