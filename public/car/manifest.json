@@ -6,7 +6,14 @@
     "alt": "UQ Racing's driverless car seen from a drone, driving between two rows of cones",
     "caption": ""
   },
-  "strip": [],
+  "strip": [
+    {
+      "src": "/car/a48-pass.mp4",
+      "poster": "/car/a48-pass.webp",
+      "alt": "The A48 driving itself through red cones on a test pad",
+      "caption": ""
+    }
+  ],
   "about": {
     "src": "/car/ned-pit-lane.webp",
     "small": "/car/ned-pit-lane-small.webp",

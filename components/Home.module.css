@@ -74,7 +74,6 @@
 .wide { height: 62vh; }
 .strip { display: grid; }
 .strip figure { height: 62vw; }
-.strip img { height: 100%; object-fit: cover; }
 .around { position: relative; padding-top: 52vh; color: var(--on-scene); pointer-events: none; }
 .aroundInner { padding: 90px var(--gutter) 0; background: linear-gradient(transparent, rgb(13 15 24 / 0.82) 90px, rgb(13 15 24 / 0.94)); }
 :global(.dark) .aroundInner { background: linear-gradient(transparent, rgb(8 12 18 / 0.8) 90px, rgb(8 12 18 / 0.94)); }

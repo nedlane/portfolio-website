@@ -192,7 +192,7 @@ export default function Home({ media }) {
       {(media?.wide || media?.strip?.length > 0) && (
         <div className={styles.photos}>
           {media.wide && <CarMedia item={media.wide} fill className={styles.wide} />}
-          {media.strip?.length > 0 && <div className={styles.strip}>{media.strip.map((item) => <CarMedia key={item.src} item={item} />)}</div>}
+          {media.strip?.length > 0 && <div className={styles.strip}>{media.strip.map((item) => <CarMedia key={item.src} item={item} fill />)}</div>}
         </div>
       )}
 
