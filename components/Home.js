@@ -5,7 +5,7 @@ import userData from "@constants/data";
 import CarMedia from "./CarMedia";
 import styles from "./Home.module.css";
 
-const { hero, overview, stack, work, about, demoNote } = userData;
+const { hero, overview, stack, work, about } = userData;
 const NUDGE = { ArrowLeft: [-0.4, 0], ArrowRight: [0.4, 0], ArrowUp: [0, 0.4], ArrowDown: [0, -0.4] };
 
 export default function Home({ media }) {
@@ -138,7 +138,7 @@ export default function Home({ media }) {
         </div>
         <div className={styles.closing}>
           <div className={styles.controls}>
-            <p className={`${styles.note} ${status ? styles.stopped : ""}`}>{status || demoNote}</p>
+            <p className={styles.note} aria-hidden="true">{status}</p>
             {ready && (
               <div className={styles.buttons}>
                 {changed && <button type="button" onClick={() => scene.current?.reset()}>Reset cones</button>}
@@ -173,7 +173,6 @@ export default function Home({ media }) {
             <div className={styles.panel}>
               <h2>{item.title}</h2>
               <p>{item.text}</p>
-              {ready && item.demo && <p className={styles.demo}>{item.demo}</p>}
               {ready && item.id === "actuation" && <button type="button" className="button" onClick={() => { setLink(!link); scene.current?.setLink(!link); setSpoken(link ? "" : "The pose is back, so the car drives on."); }}>{link ? "Lose the pose" : "Get the pose back"}</button>}
               {ready && item.id === "firmware" && <button type="button" className="button" onClick={() => { setAllowed(!allowed); scene.current?.setAllowed(!allowed); setSpoken(allowed ? "" : "Driving is allowed, so the car drives on."); }}>{allowed ? "Stop the car" : "Allow driving"}</button>}
               {status && <p className={styles.outcome} aria-hidden="true">{status}</p>}

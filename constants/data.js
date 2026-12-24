@@ -14,10 +14,10 @@ const userData = {
   },
   skills: ["C++", "Python", "Rust", "TypeScript", "ROS 2", "CUDA", "CAN", "MoTeC M1", "Linux", "Docker", "Git"],
   overview:
-    "To drive a track it has never seen, a car has to find the cones, build a map, plan a path, solve for a faster line, steer it, and know when to stop. I work on every one of those layers at UQ Racing, and take over as Autonomous Vehicle Technical Director in 2027.",
-  // The car's software, in the order the data moves through it. `demo` explains the scene behind the text.
+    "To drive a track it has never seen, a car has to find the cones, build a map, plan a path, solve for a faster line, steer it, and know when to stop. At UQ Racing I work with the team on every one of those layers, and I take over as Autonomous Vehicle Technical Director in 2027.",
+  // The car's software, in the order the data moves through it.
   stack: [
-    { id: "perception", title: "Perception", text: "The LiDAR sweeps the track, and the detector picks the cones out of what comes back. It's written in C++ and CUDA, and I worked on it with teammates." },
+    { id: "perception", title: "Perception", text: "The LiDAR sweeps the track, and the detector picks the cones out of what comes back. It runs in C++ and CUDA." },
     {
       id: "mapping",
       title: "Mapping and localisation",
@@ -26,24 +26,21 @@ const userData = {
     {
       id: "planner",
       title: "Planner",
-      text: "On the first lap the car hasn't seen the track yet. The planner finds a drivable path through the cones it has found so far. Skidpad and acceleration have their own planners. I led the design of this and the optimiser.",
+      text: "On the first lap the car hasn't seen the track yet. The planner finds a drivable path through the cones it has found so far. Skidpad and acceleration have their own planners.",
     },
     {
       id: "optimiser",
       title: "Optimiser",
       text: "Once the first lap closes the map, the optimiser solves for the racing line and speed. It checks that the car clears every cone, and falls back to a checked centreline if it runs out of time.",
-      demo: "Red is slow and pale green is fast. You can drag the cones here too.",
     },
     {
       id: "follower",
       title: "Follower",
       text: "The follower steers with pure pursuit, limits speed and torque at each wheel, and learns the car's understeer as it drives. The control loop moved from Python to C++.",
-      demo: "The ring is the point the car is steering towards.",
     },
     { id: "actuation", title: "Actuation", text: "A rebuilt ROS 2 node turns the follower's commands into CAN messages for the steering motor and ECU. It stops the car if a link or pose is lost." },
-    { id: "firmware", title: "Firmware", text: "MoTeC M1 code on the ECU has the final say on whether the car can move. I work on it with teammates." },
+    { id: "firmware", title: "Firmware", text: "MoTeC M1 code on the ECU has the final say on whether the car can move." },
   ],
-  demoNote: "A small version I made for this page, not the team's code or data.",
   work: [
     { title: "Simulator", description: "A rewrite of the team's simulator, based on the open-source EUFS one. It runs the driving stack in closed loop." },
     { title: "MoTeC M1 developer tools", description: "An open-source language server, linter, type checker and formatter in Rust, plus a VS Code extension. Co-developed with Christian Nucifora.", link: "https://github.com/nedlane/m1-vscode" },
