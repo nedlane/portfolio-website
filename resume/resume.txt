@@ -1,48 +1,31 @@
 NED LANE
-Brisbane, Queensland | jobs@nedlane.com | +61 473 005 455
+Brisbane, Queensland | ned@nedlane.com | +61 473 005 455
 nedlane.com | github.com/nedlane | linkedin.com/in/nedlane
 
-PROFILE
-UQ engineering student specialising in software, seeking an ongoing part-time
-undergraduate role in robotics or software engineering in Brisbane. Available
-two days a week during semester, up to three by arrangement, with two weeks' notice.
+Software engineering student working across the software that drives an autonomous race car, from cone detection to ECU firmware. Seeking a robotics, autonomy or embedded internship or part-time role in Brisbane. Available two days a week during semester, up to three by arrangement, with two weeks' notice.
+
+ENGINEERING EXPERIENCE
+UQ Racing, Formula SAE team of The University of Queensland | 2025 to present
+Autonomous Vehicle Technical Director. Work across the car's autonomous software.
+- Planner: led the design of the planner, which finds a drivable path through cones the car hasn't seen before, with separate planners for skidpad and acceleration.
+- Racing line optimiser: led the design of the solver that plans the racing line and speed profile once the first lap closes the map. It checks that the car's footprint clears every cone and falls back to a checked centreline if the solve doesn't finish in time.
+- Follower: led the path follower and its move from Python to C++. It uses pure pursuit steering with speed and per-wheel torque limits, and learns the car's understeer while driving.
+- Custom SLAM: led the design of our own SLAM in C++ and CUDA, which replaced an open-source system. An error-state Kalman filter fuses LiDAR, IMU and dual-antenna GNSS and builds the cone map as the car drives.
+- Steering and ECU interface: led the rebuild of the ROS 2 node that turns commands into CAN messages for the steering motor and ECU, and stops the car if a link or pose is lost.
+- Perception and firmware: worked with teammates on LiDAR cone detection in C++ and CUDA and, since June 2026, on the car's MoTeC M1 ECU firmware.
+- Simulator: led a rewrite of the team's simulator, based on the open-source EUFS one. It runs the driving stack in closed loop.
+- Electronics: help with wiring harnesses, board design and electrical integration on the autonomous car.
+- Developer tools: co-develop an open-source Rust toolchain for MoTeC M1 scripts with Christian Nucifora (language server, linter, type checker, formatter, VS Code extension).
+- Infrastructure: built the workshop's Linux network router, which gives car telemetry priority. Run the team's CI runner, hosted apps and vehicle recording archive. Built and maintain uqracing.com in Next.js.
+- Safety and team leadership: OHS Lead since 2025, looking after risk assessments. Business Lead in 2026, managing sponsorship and events.
 
 EDUCATION
 The University of Queensland | 2024 to July 2029 (expected)
 Bachelor of Engineering (Software) / Master of Engineering (Software)
-
-ENGINEERING EXPERIENCE
-UQ Racing
-Business Lead and Occupational Health and Safety (OHS) Lead | 2026
-OHS Lead | 2025
-Incoming Autonomous Vehicle Technical Director | Appointed for 2027
-
-Autonomous vehicle engineering
-- Develop ROS 2 software in C++ and Python for the autonomous vehicle, including
-  vehicle control, mission startup and CAN communication between systems.
-- Built and maintain the team's multi-WAN router software to manage Starlink, Wi-Fi and mobile
-  hotspot connections and prioritise traffic needed to operate the car.
-- Contribute to wiring harnesses, board design and electrical integration for
-  the autonomous vehicle.
-
-Team operations and safety
-- Built and maintain the team website in Next.js and TypeScript, including
-  recruitment and sponsor enquiry forms, and manage its hosting.
-- Manage team sponsorships, events and social media as Business Lead.
-- Prepare and maintain team risk assessments and write operating and safe work
-  procedures for workshop activities, autonomous vehicle testing and public demonstrations.
+Team project, 2026: in a team of six, worked on the Node.js service that turns queued product photos into web-ready 3D models, using AWS SQS and S3.
 
 TECHNICAL SKILLS
-Programming: Python, C++, TypeScript
-Robotics: ROS 2, CAN
-Web and infrastructure: Next.js, Linux, Git
+C++, Python, Rust, TypeScript, CUDA, ROS 2, CAN, MoTeC M1, LiDAR and IMU/GNSS fusion, Linux, Docker, Git, GitHub Actions
 
-OTHER EMPLOYMENT
-Officeworks | Team Member | 2024 to present
-- Help customers choose technology products and troubleshoot enquiries.
-  Support checkout and online order fulfilment.
-
-St Joseph's College, Gregory Terrace | Ensemble Technician | 2024 to October 2026
-- Helped students learn repertoire and techniques during ensemble rehearsals,
-  including students with diverse learning needs.
-
+OTHER WORK
+Officeworks, Team Member | 2024 to present

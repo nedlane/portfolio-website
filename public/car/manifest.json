@@ -1,0 +1,41 @@
+{
+  "hero": {
+    "src": "/car/a48-cones.mp4",
+    "tall": "/car/a48-cones-tall.mp4",
+    "poster": "/car/a48-cones.jpg",
+    "alt": "UQ Racing's driverless car seen from a drone, driving between two rows of cones",
+    "caption": ""
+  },
+  "strip": [
+    {
+      "src": "/car/a48-pass.mp4",
+      "poster": "/car/a48-pass.webp",
+      "alt": "The A48 driving itself through red cones on a test pad",
+      "caption": ""
+    }
+  ],
+  "about": {
+    "src": "/car/ned-pit-lane.webp",
+    "small": "/car/ned-pit-lane-small.webp",
+    "alt": "Ned Lane sitting in a UQ Racing car on a race track",
+    "caption": "",
+    "width": 2000,
+    "height": 1500
+  },
+  "wide": {
+    "src": "/car/a48-track.webp",
+    "small": "/car/a48-track-small.webp",
+    "alt": "The driverless car, with an empty cockpit, driving through blue and yellow cones",
+    "caption": "",
+    "width": 2000,
+    "height": 1333
+  },
+  "detail": {
+    "src": "/car/cockpit.webp",
+    "small": "/car/cockpit-small.webp",
+    "alt": "The steering wheel and display in the cockpit",
+    "caption": "",
+    "width": 2000,
+    "height": 1333
+  }
+}
