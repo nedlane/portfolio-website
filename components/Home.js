@@ -12,6 +12,7 @@ const NUDGE = { ArrowLeft: [-0.4, 0], ArrowRight: [0.4, 0], ArrowUp: [0, 0.4], A
 export default function Home({ media }) {
   const canvas = useRef(null), world = useRef(null), slot = useRef(null), tag = useRef(null), range = useRef(null), scene = useRef(null), still = useRef(false);
   const { resolvedTheme } = useTheme();
+  const [life, setLife] = useState(0);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [changed, setChanged] = useState(false);
@@ -33,7 +34,8 @@ export default function Home({ media }) {
       if (gone) return;
       try {
         api = createScene(canvas.current, {
-          onStatus: (text) => (text === "lost" ? setReady(false) : setStatus(text)),
+          // If the browser takes the graphics away, show the still and start again on a fresh canvas.
+          onStatus: (text) => { if (text !== "lost") { setStatus(text); return; } setReady(false); setTimeout(() => !gone && setLife((n) => (n < 5 ? n + 1 : n)), 800); },
           onChange: ({ changed: now }) => setChanged(now),
           onDrag: (on) => { if (on) { shown = null; setInvite(null); } },
           onFrame: () => {
@@ -98,7 +100,7 @@ export default function Home({ media }) {
     });
 
     return () => { gone = true; clearTimeout(inviteTimer); cleanups.forEach((f) => f()); api?.destroy(); scene.current = null; };
-  }, []);
+  }, [life]);
 
   useEffect(() => { if (resolvedTheme) scene.current?.setNight(resolvedTheme === "dark", still.current); }, [resolvedTheme, ready]);
 
@@ -122,7 +124,7 @@ export default function Home({ media }) {
 
   return (
     <div ref={world} className={styles.world}>
-      <div className={`${styles.stage} ${ready ? styles.ready : ""}`} aria-hidden="true"><canvas ref={canvas} /></div>
+      <div className={`${styles.stage} ${ready ? styles.ready : ""}`} aria-hidden="true"><canvas key={life} ref={canvas} /></div>
 
       <section className={styles.hero} data-step="hero">
         <div className={styles.opening}>
