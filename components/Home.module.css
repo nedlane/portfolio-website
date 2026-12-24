@@ -28,7 +28,7 @@
 .opening h1 { font-size: clamp(2.375rem, 10.4vw, 3.4rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
 .lead { max-width: 33em; margin-top: 12px; line-height: 1.4; text-wrap: pretty; }
 .whole { white-space: nowrap; }
-.slot { flex: 1; min-height: 320px; margin: 4px 0; border-radius: 8px; outline-color: #fff; }
+.slot { flex: 1; min-height: 260px; margin: 4px 0; border-radius: 8px; outline-color: #fff; }
 .keys { display: none; width: max-content; max-width: 100%; margin: 0 auto; padding: 6px 12px; border-radius: 4px; background: #fff; color: var(--scene-ink); font-size: 0.9375rem; font-weight: 600; }
 .slot:focus-visible .keys { display: block; }
 
