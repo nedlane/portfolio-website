@@ -6,7 +6,7 @@ import CarMedia from "./CarMedia";
 import styles from "./Home.module.css";
 
 const { hero, overview, stack, work, about } = userData;
-const CAR_FILES = { mesh: "/track/a48.bin.gz?v=2", paint: "/track/a48.webp?v=2" };
+const CAR_FILES = { mesh: "/track/a48.bin.gz?v=3", paint: "/track/a48.webp?v=3" };
 const NUDGE = { ArrowLeft: [-0.4, 0], ArrowRight: [0.4, 0], ArrowUp: [0, 0.4], ArrowDown: [0, -0.4] };
 
 const Motion = ({ playing, onClick }) => (
