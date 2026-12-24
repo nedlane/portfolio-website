@@ -14,7 +14,7 @@ const userData = {
   },
   skills: ["C++", "Python", "Rust", "TypeScript", "ROS 2", "CUDA", "CAN", "MoTeC M1", "Linux", "Docker", "Git"],
   overview:
-    "To drive a track it has never seen, a car has to find the cones, build a map, plan a path, solve for a faster line, steer it, and know when to stop. At UQ Racing I work with the team on every one of those layers, and I take over as Autonomous Vehicle Technical Director in 2027.",
+    "To drive a track it has never seen, a car has to find the cones, build a map, plan a path, solve for a faster line, steer it, and know when to stop. At UQ Racing I work with the team on every one of those layers. I've led the planner, the racing line optimiser, the path follower and the redesign of localisation and mapping, and I take over as Autonomous Vehicle Technical Director in 2027.",
   // The car's software, in the order the data moves through it.
   stack: [
     { id: "perception", title: "Perception", text: "The LiDAR sweeps the track, and the detector picks the cones out of what comes back. It runs in C++ and CUDA." },
