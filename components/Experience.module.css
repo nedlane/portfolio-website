@@ -9,10 +9,10 @@
 .education p { margin-top: 6px; }
 
 @media (min-width: 900px) {
-  .list { gap: 72px; margin-top: 64px; }
-  .list li, .education { display: grid; grid-template-columns: 242px 1fr; column-gap: 48px; align-items: start; }
+  .list { gap: 4.5rem; margin-top: 4rem; }
+  .list li, .education { display: grid; grid-template-columns: 15.125rem 1fr; column-gap: 3rem; align-items: start; }
   .list h2, .education h3 { margin-top: 0; }
   .year { margin-top: 5px; font-size: 1.1875rem; }
   .description, .education p { font-size: 1.1875rem; }
-  .education { margin-top: 110px; }
+  .education { margin-top: 6.875rem; }
 }

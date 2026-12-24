@@ -7,16 +7,16 @@
 .photo { margin-top: 64px; }
 
 @media (min-width: 600px) {
-  .layout { margin-top: 48px; }
+  .layout { margin-top: 3rem; }
   .story { font-size: 1.1875rem; }
 }
 
 @media (min-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 56px; margin-top: 64px; }
+  .layout { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 3.5rem; margin-top: 4rem; }
   .story { font-size: 1.25rem; }
-  .photo { margin-top: 88px; }
+  .photo { margin-top: 5.5rem; }
 }
 
 @media (min-width: 1080px) {
-  .layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 80px; }
+  .layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 5rem; }
 }

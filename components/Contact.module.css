@@ -21,7 +21,7 @@
   align-self: start;
   width: auto;
   margin: 4px 0 0;
-  padding: 9px 18px;
+  padding: 0.5625rem 1.125rem;
   border: 2px solid var(--ink);
   border-radius: 5px;
   background: var(--ink);
@@ -34,6 +34,6 @@
 .form button[type="submit"]:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
 @media (min-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 80px; margin-top: 64px; }
+  .layout { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 5rem; margin-top: 4rem; }
   .lead, .details { font-size: 1.1875rem; }
 }
