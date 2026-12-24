@@ -18,7 +18,7 @@ const Motion = ({ playing, onClick }) => (
 );
 
 export default function Home({ media }) {
-  const canvas = useRef(null), world = useRef(null), slot = useRef(null), controls = useRef(null), tag = useRef(null), range = useRef(null), scene = useRef(null), still = useRef(false);
+  const canvas = useRef(null), world = useRef(null), slot = useRef(null), controls = useRef(null), shade = useRef(null), tag = useRef(null), range = useRef(null), scene = useRef(null), still = useRef(false);
   const { resolvedTheme } = useTheme();
   const [life, setLife] = useState(0);
   const [ready, setReady] = useState(false);
@@ -140,6 +140,35 @@ export default function Home({ media }) {
   // Hold back messages while a cone is moving, so a screen reader hears the outcome and not every step.
   useEffect(() => { const t = setTimeout(() => (status || changed) && setSpoken(status || "The line is solved again."), 400); return () => clearTimeout(t); }, [status, changed, solves, setSpoken]);
 
+  // The words of a step fade as it leaves its resting place and the next one's fade in, tied to the scroll
+  // itself so they can't lag behind it.
+  useEffect(() => {
+    const panels = [...world.current.querySelectorAll(`.${styles.step}`)].map((step) => [step, step.firstElementChild]);
+    let due = 0;
+    const settle = () => {
+      due = 0;
+      const tall = window.innerHeight;
+      let most = 0, words = null;
+      for (const [step, panel] of panels) {
+        const box = step.getBoundingClientRect(), high = panel.offsetHeight;
+        if (box.bottom < -tall || box.top > 2 * tall) continue;
+        const left = (tall - box.bottom) / tall, short = (box.top + high - tall) / tall; // past its rest, and still to come
+        const show = Math.max(0, Math.min(1, 1 - (left - 0.02) / 0.2, 1 - (short - 0.02) / 0.2));
+        panel.style.opacity = show;
+        panel.classList.toggle(styles.gone, show < 0.3);
+        if (show > most) { most = show; words = high; }
+      }
+      if (words) shade.current.style.setProperty("--words", `${words}px`);
+    };
+    const soon = () => { if (!due) due = requestAnimationFrame(settle); };
+    const sizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(soon);
+    panels.forEach(([, panel]) => sizes?.observe(panel));
+    window.addEventListener("scroll", soon, { passive: true });
+    window.addEventListener("resize", soon);
+    settle();
+    return () => { cancelAnimationFrame(due); sizes?.disconnect(); window.removeEventListener("scroll", soon); window.removeEventListener("resize", soon); };
+  }, []);
+
   const toggle = useCallback(() => setPlaying((on) => { scene.current?.setPlaying(!on); return !on; }), []);
 
   const keys = (e) => {
@@ -222,6 +251,7 @@ export default function Home({ media }) {
             </div>
           </section>
         ))}
+        <div className={styles.under} aria-hidden="true"><div ref={shade} className={styles.shade} /></div>
       </div>
 
       {(media?.wide || media?.strip?.length > 0) && (
