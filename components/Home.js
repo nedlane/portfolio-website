@@ -182,7 +182,7 @@ export default function Home({ media }) {
               <p>{item.text}</p>
               {ready && item.id === "mapping" && <button type="button" className="button" onClick={() => { setLidar(!lidar); scene.current?.setLidar(!lidar); setSpoken(lidar ? "" : "The LiDAR is back, so it finds its place on the map again."); }}>{lidar ? "Turn off the LiDAR" : "Turn the LiDAR back on"}</button>}
               {ready && item.id === "actuation" && <button type="button" className="button" onClick={() => { setLink(!link); scene.current?.setLink(!link); setSpoken(link ? "" : "The pose is back, so the car drives on."); }}>{link ? "Lose the pose" : "Get the pose back"}</button>}
-              {ready && item.id === "firmware" && <button type="button" className="button" onClick={() => { setAllowed(!allowed); scene.current?.setAllowed(!allowed); setSpoken(allowed ? "" : "Driving is allowed, so the car drives on."); }}>{allowed ? "Stop the car" : "Allow driving"}</button>}
+              {ready && item.id === "firmware" && <button type="button" className="button" onClick={() => { setAllowed(!allowed); scene.current?.setAllowed(!allowed); setSpoken(allowed ? "" : "The car has been reset, so it drives again."); }}>{allowed ? "Stop the car" : "Reset"}</button>}
               {status && <p className={styles.outcome} aria-hidden="true">{status}</p>}
             </div>
           </section>
