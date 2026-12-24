@@ -120,7 +120,9 @@ export default function Home({ media }) {
     const api = scene.current;
     if (!api || e.ctrlKey || e.metaKey || e.altKey) return;
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (NUDGE[key]) api.nudge(...NUDGE[key]);
+    // Arrows only move a cone once one is chosen. Until then they stay free for scrolling and TV remotes.
+    if (NUDGE[key]) { if (api.chosen() < 0) return; api.nudge(...NUDGE[key]); }
+    else if (key === "Escape") api.unchoose();
     else if (key === "n" || key === "p") { const c = api.choose(key === "n" ? 1 : -1); setSpoken(`Gate ${c.number} of ${c.total}, ${c.left ? "left" : "right"} cone`); }
     else if (key === "r") api.reset();
     else if (key === " ") toggle();
@@ -143,7 +145,7 @@ export default function Home({ media }) {
           className={styles.slot}
           tabIndex={ready ? 0 : undefined}
           role={ready ? "application" : undefined}
-          aria-label={ready ? "Track. Press N or P to choose a cone, arrow keys to move it, R to put the cones back, and space to pause the car." : undefined}
+          aria-label={ready ? "Track. Press N or P to choose a cone, arrow keys to move it, Escape to let go, R to put the cones back, and space to pause the car." : undefined}
           onKeyDown={keys}
           onBlur={() => scene.current?.unchoose()}
         >

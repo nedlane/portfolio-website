@@ -37,19 +37,24 @@
 }
 
 .theme {
-  width: 44px;
-  height: 44px;
-  margin-right: -11px;
-  padding: 11px;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.6875rem;
+  padding: 0.6875rem;
 }
 
 .theme svg {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 @media (min-width: 600px) {
-  .header { padding-top: 20px; }
-  .nav { order: 0; gap: 28px; width: auto; margin-left: auto; margin-right: 20px; }
+  .header { padding-top: 1.25rem; }
+  .nav { order: 0; gap: 1.75rem; width: auto; margin-left: auto; margin-right: 1.25rem; }
+}
+
+/* A folded phone. */
+@media (max-width: 319px) {
+  .nav { flex-wrap: nowrap; column-gap: 4px; font-size: 0.875rem; }
 }

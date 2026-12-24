@@ -40,13 +40,10 @@
   :root { --gutter: 48px; }
 }
 
-/* Big monitors get bigger type and a wider page, so it doesn't shrink into the middle. */
+/* Big monitors and TVs: type, spacing and page width all grow with the screen, so nothing shrinks
+   into the middle. Never smaller than the size someone has chosen in their browser. */
 @media (min-width: 1800px) and (min-height: 900px) {
-  :root { --page: 1480px; font-size: 112.5%; }
-}
-
-@media (min-width: 2400px) and (min-height: 1200px) {
-  :root { --page: 1880px; font-size: 143.75%; }
+  :root { --page: 82rem; --gutter: 3rem; font-size: max(100%, min(0.9375vw, 1.6667vh)); }
 }
 
 * {
@@ -128,12 +125,12 @@ a {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .button {
   display: inline-block;
-  padding: 9px 18px;
+  padding: 0.5625rem 1.125rem;
   border: 2px solid var(--ink);
   border-radius: 5px;
   font-weight: 600;
@@ -151,7 +148,7 @@ a {
 }
 
 @media (min-width: 600px) {
-  .page-title { padding-top: 56px; }
+  .page-title { padding-top: 3.5rem; }
 }
 
 /* The home page runs edge to edge over a live scene that is dark in both themes. */
