@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback } from "react";
+import React, { useCallback, useRef } from "react";
 import userData from "@constants/data";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useState } from "react";
@@ -14,6 +14,8 @@ export default function Contact() {
     message: "",
   });
 
+  const [sending, setSending] = useState(false);
+  const busy = useRef(false); // blocks a second click before the button has had time to turn off
   const { executeRecaptcha } = useReCaptcha();
   const closeConfirmation = () => {
     setConfirmationData({
@@ -31,6 +33,9 @@ export default function Contact() {
   const handleSubmit = useCallback(
     async (e) => {
       e.preventDefault();
+      if (busy.current) return;
+      busy.current = true;
+      setSending(true);
       try {
         const token = await executeRecaptcha("form_submit");
 
@@ -58,6 +63,9 @@ export default function Contact() {
         }
       } catch {
         setConfirmationData({ open: true, success: false, message: "The form is unavailable. Please email me directly." });
+      } finally {
+        busy.current = false;
+        setSending(false);
       }
     },
     [executeRecaptcha, formData],
@@ -131,9 +139,10 @@ export default function Contact() {
             ></textarea>
             <button
               type="submit"
+              disabled={sending}
               className="bg-blue-500 rounded-md w-1/2 mx-4 mt-8 py-2 text-gray-50 text-xs font-bold"
             >
-              Send Message
+              {sending ? "Sending" : "Send Message"}
             </button>
           </form>
           <ConfirmationPopup

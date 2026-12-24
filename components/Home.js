@@ -40,7 +40,10 @@ export default function Home({ media }) {
           onDrag: (on) => { if (on) { shown = null; setInvite(null); } },
           onFrame: () => {
             const p = shown !== null && tag.current && api?.conePoint(shown);
-            if (p) tag.current.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
+            if (p) {
+              tag.current.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
+              tag.current.classList.toggle(styles.flip, p[0] > window.innerWidth - 150);
+            }
             const far = api?.rangePoint();
             if (range.current) { range.current.style.visibility = far ? "visible" : "hidden"; if (far) range.current.style.transform = `translate(${far[0]}px, ${far[1]}px)`; }
           },
@@ -53,13 +56,17 @@ export default function Home({ media }) {
       const carReady = api.loadCar(CAR_FILES);
 
       // The hero leaves a gap in its layout for the track. Later steps use a fixed part of the screen.
-      const wide = () => window.innerWidth >= 900;
+      const beside = matchMedia("(min-width: 900px), (orientation: landscape) and (max-height: 500px)");
       const aim = (step) => {
         const box = canvas.current.getBoundingClientRect();
         if (step === "hero") {
           const s = slot.current.getBoundingClientRect(), top = s.top + window.scrollY;
           api.frame({ left: s.left / box.width, right: s.right / box.width, top: top / box.height, bottom: (top + s.height) / box.height });
-        } else api.frame(wide() ? { left: 0.42, right: 0.98, top: 0.1, bottom: 0.92 } : { left: 0.05, right: 0.95, top: 0.05, bottom: 0.6 });
+        } else if (beside.matches) {
+          // Start where the words really end, however wide the screen is.
+          const words = world.current.querySelector(`[data-step="${step}"] p`)?.getBoundingClientRect();
+          api.frame({ left: Math.min(0.62, ((words?.right ?? 0) + 40) / box.width), right: 0.98, top: 0.1, bottom: 0.92 });
+        } else api.frame({ left: 0.05, right: 0.95, top: 0.05, bottom: 0.6 });
       };
       let step = "hero";
       const go = (next) => {

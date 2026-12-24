@@ -1,7 +1,8 @@
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 32px; }
 .lead { max-width: 30em; margin-top: 8px; text-wrap: balance; }
 .details { margin-top: 24px; }
-.details li { padding: 6px 0; }
+.details li { padding: 3px 0; }
+.details a { display: inline-block; padding: 5px 0; }
 
 /* Colours and spacing for the form. Its fields and submit logic live in Contact.js. */
 .form form { padding: 0; border-radius: 0; background: none; }
@@ -29,6 +30,7 @@
   font-weight: 600;
   line-height: 1.5;
 }
+.form button[type="submit"]:disabled { opacity: 0.6; cursor: default; }
 .form button[type="submit"]:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
 @media (min-width: 900px) {

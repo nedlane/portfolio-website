@@ -33,6 +33,7 @@ export default function ContainerBlock({ children, wide = false, ...customMeta }
         <meta property="og:description" content={meta.description} />
         <meta property="og:title" content={meta.title} />
         <meta property="og:image" content={meta.image} />
+        <meta name="twitter:card" content="summary_large_image" />
         {meta.date && (
           <meta property="article:published_time" content={meta.date} />
         )}

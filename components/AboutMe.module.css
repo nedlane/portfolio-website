@@ -12,7 +12,11 @@
 }
 
 @media (min-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 80px; margin-top: 64px; }
+  .layout { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 56px; margin-top: 64px; }
   .story { font-size: 1.25rem; }
   .photo { margin-top: 88px; }
+}
+
+@media (min-width: 1080px) {
+  .layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 80px; }
 }
