@@ -1,12 +1,15 @@
 import ContainerBlock from "../components/ContainerBlock";
-import Hero from "../components/Hero";
-import SelectedWork from "../components/SelectedWork";
+import Home from "../components/Home";
+import { getMedia } from "../lib/media";
 
-export default function Home() {
+export default function HomePage({ media = null }) {
   return (
-    <ContainerBlock title="Ned Lane | Software engineering student" description="Brisbane software engineering student building localisation, control and firmware for an autonomous race car. Looking for part-time or internship work in robotics.">
-      <Hero />
-      <SelectedWork />
+    <ContainerBlock wide>
+      <Home media={media} />
     </ContainerBlock>
   );
+}
+
+export function getStaticProps() {
+  return { props: { media: getMedia() } };
 }

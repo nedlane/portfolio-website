@@ -1,0 +1,6 @@
+.figure { margin: 0; }
+.figure img, .figure video { display: block; width: 100%; height: auto; background: #14181c; }
+.figure figcaption { margin-top: 10px; color: var(--ink-soft); }
+.fill figcaption { position: absolute; left: max(var(--gutter), calc((100vw - 1240px) / 2 + var(--gutter))); bottom: 20px; margin: 0; color: #fff; font-weight: 600; text-shadow: 0 0 10px rgb(0 0 0 / 0.8); }
+.fill { position: relative; overflow: hidden; }
+.fill img, .fill video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

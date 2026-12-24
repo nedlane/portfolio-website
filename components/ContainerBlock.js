@@ -5,17 +5,17 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import userData from "@constants/data";
 
-export default function ContainerBlock({ children, ...customMeta }) {
+export default function ContainerBlock({ children, wide = false, ...customMeta }) {
   const router = useRouter();
   const meta = {
     title: `Ned Lane | ${userData.designation}`,
-    description: `Brisbane software engineering student at UQ. Explore my developer tools, web applications and work on autonomous racecars.`,
-    image: `${userData.siteUrl}/avatar.jpg`,
+    description: userData.description,
+    image: `${userData.siteUrl}/track/share.jpg`,
     type: "website",
     ...customMeta,
   };
   return (
-    <div>
+    <>
       <Head>
         <title>{meta.title}</title>
         <meta name="robots" content="follow, index" />
@@ -37,11 +37,20 @@ export default function ContainerBlock({ children, ...customMeta }) {
           <meta property="article:published_time" content={meta.date} />
         )}
       </Head>
-      <main className="dark:bg-gray-800 w-full">
-        <Navbar />
-        <div>{children}</div>
-        <Footer />
-      </main>
-    </div>
+      <a className="skip-link" href="#content">Skip to content</a>
+      {wide ? (
+        <>
+          <div className="page over-scene"><Navbar /></div>
+          <main id="content">{children}</main>
+          <div className="page above-scene"><Footer /></div>
+        </>
+      ) : (
+        <div className="page">
+          <Navbar />
+          <main id="content">{children}</main>
+          <Footer />
+        </div>
+      )}
+    </>
   );
 }

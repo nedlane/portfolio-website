@@ -1,0 +1,18 @@
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 36px; }
+.year { font-weight: 600; }
+.list h2, .education > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.list h2 { margin-top: 2px; }
+.company { margin-top: 6px; }
+.description { max-width: 36em; margin-top: 10px; }
+.education { margin-top: 72px; }
+.education h3 { max-width: 24em; margin-top: 14px; }
+.education p { margin-top: 6px; }
+
+@media (min-width: 900px) {
+  .list { gap: 72px; margin-top: 64px; }
+  .list li, .education { display: grid; grid-template-columns: 242px 1fr; column-gap: 48px; align-items: start; }
+  .list h2, .education h3 { margin-top: 0; }
+  .year { margin-top: 5px; font-size: 1.1875rem; }
+  .description, .education p { font-size: 1.1875rem; }
+  .education { margin-top: 110px; }
+}
