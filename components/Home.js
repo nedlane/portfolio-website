@@ -83,7 +83,7 @@ export default function Home({ media }) {
         api.setVisible(open.size > 0 && !document.hidden);
       });
       steps.forEach((s) => windowed.observe(s));
-      const scrolled = () => { if (window.scrollY > 60 && shown !== null) { shown = null; setInvite(null); } };
+      const scrolled = () => { if (window.scrollY > 60 && shown !== null) { shown = null; setInvite(null); api.endInvite(); } };
       window.addEventListener("scroll", scrolled, { passive: true });
       const hidden = () => api.setVisible(open.size > 0 && !document.hidden);
       document.addEventListener("visibilitychange", hidden);
