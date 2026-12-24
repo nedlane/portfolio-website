@@ -17,7 +17,7 @@ export default function AboutMe({ photo }) {
   return (
     <>
       <div className={styles.opening}>
-        {photo && <CarMedia item={photo} fill first className={styles.photo} />}
+        {photo && <CarMedia item={photo} fill first sizes="(min-width: 900px) max(50vw, 133vh), min(144vw, 75vh)" className={styles.photo} />}
         <div className={styles.words}>
           <h1>{about.title}</h1>
           <p>{about.opportunities} Available with two weeks&apos; notice.</p>

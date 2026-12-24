@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useRef } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import userData from "@constants/data";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useState } from "react";
@@ -15,13 +15,20 @@ export default function Contact() {
   });
 
   const [sending, setSending] = useState(false);
+  // The button waits for this page's script, or the browser would try to send the form by itself.
+  // Anything typed before then is kept.
+  const [ready, setReady] = useState(false);
+  const form = useRef(null);
+  useEffect(() => {
+    const { name, email, message } = form.current.elements;
+    setFormData({ name: name.value, email: email.value, message: message.value });
+    setReady(true);
+  }, []);
   const busy = useRef(false); // blocks a second click before the button has had time to turn off
   const { executeRecaptcha } = useReCaptcha();
   const closeConfirmation = () => {
-    setConfirmationData({
-      ...formData,
-      open: false,
-    });
+    // Keep the words and colour while it fades out.
+    setConfirmationData((shown) => ({ ...shown, open: false }));
   };
 
   const [confirmationData, setConfirmationData] = useState({
@@ -87,7 +94,9 @@ export default function Contact() {
           </ul>
         </div>
         <div className={styles.form}>
+          <noscript><p>The form needs JavaScript. Please email me instead.</p></noscript>
           <form
+            ref={form}
             id="contact_form"
             className="form rounded-lg bg-white p-4 flex flex-col"
             onSubmit={handleSubmit}
@@ -100,6 +109,9 @@ export default function Contact() {
               id="name"
               type="text"
               autoComplete="name"
+              required
+              minLength={2}
+              maxLength={100}
               className="font-light rounded-md border focus:outline-none py-2 mt-2 px-1 mx-4 focus:ring-2 focus:border-none ring-blue-500"
               name="name"
               value={formData.name}
@@ -114,6 +126,10 @@ export default function Contact() {
               id="email"
               type="email"
               autoComplete="email"
+              required
+              maxLength={200}
+              pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+              title="An email address, like name@example.com"
               className="font-light rounded-md border focus:outline-none py-2 mt-2 px-1 mx-4 focus:ring-2 focus:border-none ring-blue-500"
               name="email"
               value={formData.email}
@@ -129,6 +145,8 @@ export default function Contact() {
             </label>
             <textarea
               id="message"
+              required
+              minLength={10}
               rows="4"
               className="font-light rounded-md border focus:outline-none py-2 mt-2 px-1 mx-4 focus:ring-2 focus:border-none ring-blue-500"
               maxLength="1500"
@@ -140,7 +158,7 @@ export default function Contact() {
             ></textarea>
             <button
               type="submit"
-              disabled={sending}
+              disabled={!ready || sending}
               className="bg-blue-500 rounded-md w-1/2 mx-4 mt-8 py-2 text-gray-50 text-xs font-bold"
             >
               {sending ? "Sending" : "Send Message"}

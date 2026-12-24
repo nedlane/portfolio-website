@@ -59,7 +59,7 @@ body {
 body {
   background: var(--ground);
   color: var(--ink);
-  font: 400 1.0625rem/1.5 'National Park', system-ui, sans-serif;
+  font: 400 1.0625rem/1.5 'National Park', 'National Park Stand-in', system-ui, sans-serif;
 }
 
 a {
@@ -196,4 +196,21 @@ a {
 /* The badge outlives the contact page when someone moves on without a full page load. */
 body:not(:has(form)) .grecaptcha-badge {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media (prefers-contrast: more) {
+  :root, .dark { --ink-soft: var(--ink); }
+}
+
+/* On paper: the words, in black, without the scene, clips or controls. */
+@media print {
+  html, body { background: #fff !important; color-scheme: light !important; }
+  .page { padding: 0; }
+  *, *::before, *::after { background: none !important; color: #000 !important; }
+  nav, button, video, canvas, noscript, .actions, .skip-link { display: none !important; }
+  .over-scene { position: static; padding: 0; }
 }

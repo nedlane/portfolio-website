@@ -60,3 +60,18 @@ test('tokens for other actions or hosts cannot trigger delivery', async () => {
     }
   }
 });
+
+test('names from any language are accepted, and symbols are not', async () => {
+  const original = globalThis.fetch;
+  const env = { ...process.env };
+  delete process.env.RECAPTCHA_SECRET_KEY;
+  globalThis.fetch = () => { throw new Error('Network must not be called'); };
+  try {
+    // With no secret set, a valid message stops at 503 and an invalid one at 400.
+    for (const name of ['José', 'Zoë Müller', "Siân O\u2019Neill", 'Li', '\u674e\u660e']) assert.equal((await request({ ...valid, data: { ...valid.data, name } })).code, 503, name);
+    for (const name of ['A', '   ', '<b>Ned</b>', 'http://example.com']) assert.equal((await request({ ...valid, data: { ...valid.data, name } })).code, 400, name);
+  } finally {
+    globalThis.fetch = original;
+    if (env.RECAPTCHA_SECRET_KEY !== undefined) process.env.RECAPTCHA_SECRET_KEY = env.RECAPTCHA_SECRET_KEY;
+  }
+});

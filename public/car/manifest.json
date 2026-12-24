@@ -2,9 +2,10 @@
   "hero": {
     "src": "/car/a48-cones.mp4",
     "tall": "/car/a48-cones-tall.mp4",
-    "poster": "/car/a48-cones.jpg",
+    "poster": "/car/a48-cones.webp",
     "alt": "UQ Racing's driverless car seen from a drone, driving between two rows of cones",
-    "caption": ""
+    "caption": "",
+    "tallPoster": "/car/a48-cones-tall.webp"
   },
   "strip": [
     {
@@ -16,26 +17,26 @@
   ],
   "about": {
     "src": "/car/ned-pit-lane.webp",
-    "small": "/car/ned-pit-lane-small.webp",
     "alt": "Ned Lane sitting in a UQ Racing car on a race track",
     "caption": "",
     "width": 2000,
-    "height": 1500
+    "height": 1500,
+    "set": "/car/ned-pit-lane-small.webp 800w, /car/ned-pit-lane-1200.webp 1200w, /car/ned-pit-lane-1600.webp 1600w, /car/ned-pit-lane.webp 2000w"
   },
   "wide": {
     "src": "/car/a48-track.webp",
-    "small": "/car/a48-track-small.webp",
     "alt": "The driverless car, with an empty cockpit, driving through blue and yellow cones",
     "caption": "",
     "width": 2000,
-    "height": 1333
+    "height": 1333,
+    "set": "/car/a48-track-small.webp 800w, /car/a48-track-1200.webp 1200w, /car/a48-track-1600.webp 1600w, /car/a48-track.webp 2000w"
   },
   "detail": {
     "src": "/car/cockpit.webp",
-    "small": "/car/cockpit-small.webp",
     "alt": "The steering wheel and display in the cockpit",
     "caption": "",
     "width": 2000,
-    "height": 1333
+    "height": 1333,
+    "set": "/car/cockpit-small.webp 800w, /car/cockpit-1200.webp 1200w, /car/cockpit-1600.webp 1600w, /car/cockpit.webp 2000w"
   }
 }

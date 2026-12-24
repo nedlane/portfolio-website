@@ -7,6 +7,7 @@ import userData from "@constants/data";
 
 export default function ContainerBlock({ children, wide = false, ...customMeta }) {
   const router = useRouter();
+  const address = `${userData.siteUrl}${router.asPath.split(/[?#]/)[0]}`; // the page itself, without any tracking tags
   const meta = {
     title: `Ned Lane | ${userData.designation}`,
     description: userData.description,
@@ -22,11 +23,11 @@ export default function ContainerBlock({ children, wide = false, ...customMeta }
         <meta content={meta.description} name="description" />
         <meta
           property="og:url"
-          content={`${userData.siteUrl}${router.asPath}`}
+          content={address}
         />
         <link
           rel="canonical"
-          href={`${userData.siteUrl}${router.asPath}`}
+          href={address}
         />
         <meta property="og:type" content={meta.type} />
         <meta property="og:site_name" content={userData.name} />
