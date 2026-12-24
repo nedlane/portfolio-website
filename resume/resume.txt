@@ -10,7 +10,7 @@ Autonomous Vehicle Technical Director. Work across the car's autonomous software
 - Planner: led the design of the planner, which finds a drivable path through cones the car hasn't seen before, with separate planners for skidpad and acceleration.
 - Racing line optimiser: led the design of the solver that plans the racing line and speed profile once the first lap closes the map. It checks that the car's footprint clears every cone and falls back to a checked centreline if the solve doesn't finish in time.
 - Follower: led the path follower and its move from Python to C++. It uses pure pursuit steering with speed and per-wheel torque limits, and learns the car's understeer while driving.
-- Localisation and mapping: led the redesign, which replaced an open-source system with a C++ and CUDA estimator. It's an error-state Kalman filter that fuses LiDAR, IMU and dual-antenna GNSS and builds the cone map.
+- Custom SLAM: led the design of our own SLAM in C++ and CUDA, which replaced an open-source system. An error-state Kalman filter fuses LiDAR, IMU and dual-antenna GNSS and builds the cone map as the car drives.
 - Steering and ECU interface: led the rebuild of the ROS 2 node that turns commands into CAN messages for the steering motor and ECU, and stops the car if a link or pose is lost.
 - Perception and firmware: worked with teammates on LiDAR cone detection in C++ and CUDA and, since June 2026, on the car's MoTeC M1 ECU firmware.
 - Simulator: led a rewrite of the team's simulator, based on the open-source EUFS one. It runs the driving stack in closed loop.

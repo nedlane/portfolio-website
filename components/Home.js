@@ -6,10 +6,11 @@ import CarMedia from "./CarMedia";
 import styles from "./Home.module.css";
 
 const { hero, overview, stack, work, about } = userData;
+const CAR_FILES = { mesh: "/track/a48.bin.gz", paint: "/track/a48.webp" };
 const NUDGE = { ArrowLeft: [-0.4, 0], ArrowRight: [0.4, 0], ArrowUp: [0, 0.4], ArrowDown: [0, -0.4] };
 
 export default function Home({ media }) {
-  const canvas = useRef(null), world = useRef(null), slot = useRef(null), tag = useRef(null), scene = useRef(null), still = useRef(false);
+  const canvas = useRef(null), world = useRef(null), slot = useRef(null), tag = useRef(null), range = useRef(null), scene = useRef(null), still = useRef(false);
   const { resolvedTheme } = useTheme();
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(true);
@@ -17,9 +18,9 @@ export default function Home({ media }) {
   const [status, setStatus] = useState("");
   const [spoken, setSpoken] = useState("");
   const [invite, setInvite] = useState(null);
+  const [lidar, setLidar] = useState(true);
   const [link, setLink] = useState(true);
   const [allowed, setAllowed] = useState(true);
-  const model = media?.model;
   const theme = useRef(resolvedTheme);
   theme.current = resolvedTheme;
 
@@ -38,6 +39,8 @@ export default function Home({ media }) {
           onFrame: () => {
             const p = shown !== null && tag.current && api?.conePoint(shown);
             if (p) tag.current.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
+            const far = api?.rangePoint();
+            if (range.current) { range.current.style.visibility = far ? "visible" : "hidden"; if (far) range.current.style.transform = `translate(${far[0]}px, ${far[1]}px)`; }
           },
         });
       } catch {
@@ -45,7 +48,7 @@ export default function Home({ media }) {
       }
       if (!api) return;
       scene.current = api;
-      if (model) api.loadCar(model);
+      const carReady = api.loadCar(CAR_FILES);
 
       // The hero leaves a gap in its layout for the track. Later steps use a fixed part of the screen.
       const wide = () => window.innerWidth >= 900;
@@ -60,7 +63,7 @@ export default function Home({ media }) {
       const go = (next) => {
         if (next === step) return;
         step = next;
-        setLink(true); setAllowed(true);
+        setLidar(true); setLink(true); setAllowed(true);
         aim(next);
         api.setStep(next);
         if (next !== "hero") { shown = null; setInvite(null); clearTimeout(inviteTimer); }
@@ -70,7 +73,8 @@ export default function Home({ media }) {
       api.setNight(theme.current === "dark", true);
       if (still.current) { api.run(3.4); setPlaying(false); api.setPlaying(false); }
       api.resize();
-      setReady(true);
+      // The still behind the canvas already shows this car, so wait briefly rather than swap cars in view.
+      Promise.race([carReady, new Promise((done) => setTimeout(done, 2500))]).then(() => { if (!gone) setReady(true); });
       if (!still.current) inviteTimer = setTimeout(() => { if (window.scrollY > 60) return; shown = api.invite(); setInvite(shown); }, 500);
       else { shown = api.invite(true); setInvite(shown); }
 
@@ -94,7 +98,7 @@ export default function Home({ media }) {
     });
 
     return () => { gone = true; clearTimeout(inviteTimer); cleanups.forEach((f) => f()); api?.destroy(); scene.current = null; };
-  }, [model]);
+  }, []);
 
   useEffect(() => { if (resolvedTheme) scene.current?.setNight(resolvedTheme === "dark", still.current); }, [resolvedTheme, ready]);
 
@@ -158,6 +162,7 @@ export default function Home({ media }) {
       </section>
 
       {invite !== null && <p ref={tag} className={styles.tag} aria-hidden="true"><span>Drag a cone</span></p>}
+      <p ref={range} className={styles.range} aria-hidden="true"><span>30 m</span></p>
       <p className="visually-hidden" role="status">{spoken}</p>
 
       <section className={styles.breadth}>
@@ -173,6 +178,7 @@ export default function Home({ media }) {
             <div className={styles.panel}>
               <h2>{item.title}</h2>
               <p>{item.text}</p>
+              {ready && item.id === "mapping" && <button type="button" className="button" onClick={() => { setLidar(!lidar); scene.current?.setLidar(!lidar); setSpoken(lidar ? "" : "The LiDAR is back, so it finds its place on the map again."); }}>{lidar ? "Turn off the LiDAR" : "Turn the LiDAR back on"}</button>}
               {ready && item.id === "actuation" && <button type="button" className="button" onClick={() => { setLink(!link); scene.current?.setLink(!link); setSpoken(link ? "" : "The pose is back, so the car drives on."); }}>{link ? "Lose the pose" : "Get the pose back"}</button>}
               {ready && item.id === "firmware" && <button type="button" className="button" onClick={() => { setAllowed(!allowed); scene.current?.setAllowed(!allowed); setSpoken(allowed ? "" : "Driving is allowed, so the car drives on."); }}>{allowed ? "Stop the car" : "Allow driving"}</button>}
               {status && <p className={styles.outcome} aria-hidden="true">{status}</p>}
