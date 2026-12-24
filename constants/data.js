@@ -49,12 +49,14 @@ const userData = {
   ],
   about: {
     title: "I'm a software engineering student at UQ who works on autonomous race cars",
-    description: [
-      "I study a Bachelor of Engineering (Software) and Master of Engineering (Software) at the University of Queensland, and expect to graduate in July 2029.",
-      "I'm the Autonomous Vehicle Technical Director at UQ Racing, the university's Formula SAE team, and I work across the software that drives the car. I've led the design of the planner and racing line optimiser, the path follower, our custom SLAM, and the rebuild of the steering and ECU interface. I also work with teammates on LiDAR cone detection and the ECU firmware.",
-      "The part I like best is working out why a robot is wrong about the world.",
-      "I also led a rewrite of the team's simulator, and I build tools for its engineers: an open-source toolchain for MoTeC M1 scripts, the workshop network, the CI runner and the team website. I help with the car's wiring harnesses, board design and electrical integration too.",
-      "I've been the team's Occupational Health and Safety Lead since 2025 and Business Lead in 2026, so I look after risk assessments, sponsorship and events.",
+    sections: [
+      { title: "Study", text: "I study a Bachelor of Engineering (Software) and Master of Engineering (Software) at the University of Queensland, and expect to graduate in July 2029." },
+      { title: "On the car", text: "I'm the Autonomous Vehicle Technical Director at UQ Racing, the university's Formula SAE team, and I work across the software that drives the car. I've led the design of the planner and racing line optimiser, the path follower, our custom SLAM, and the rebuild of the steering and ECU interface. I also work with teammates on LiDAR cone detection and the ECU firmware." },
+    ],
+    highlight: "The part I like best is working out why a robot is wrong about the world.",
+    more: [
+      { title: "For the team", text: "I also led a rewrite of the team's simulator, and I build tools for its engineers: an open-source toolchain for MoTeC M1 scripts, the workshop network, the CI runner and the team website. I help with the car's wiring harnesses, board design and electrical integration too." },
+      { title: "Safety and business", text: "I've been the team's Occupational Health and Safety Lead since 2025 and Business Lead in 2026, so I look after risk assessments, sponsorship and events." },
     ],
     opportunities: "I'm looking for part-time or internship work in Brisbane in robotics, autonomy or embedded software. I'm available two days a week during semester, with up to three by arrangement.",
   },

@@ -5,7 +5,7 @@ import { getMedia } from "../lib/media";
 
 export default function About({ media = null }) {
   return (
-    <ContainerBlock title="About - Ned Lane">
+    <ContainerBlock title="About - Ned Lane" wide>
       <AboutMe photo={media?.about} />
     </ContainerBlock>
   );

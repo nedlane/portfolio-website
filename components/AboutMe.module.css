@@ -1,22 +1,70 @@
-.layout { display: grid; gap: 48px; margin-top: 32px; }
-.story { max-width: 36em; text-wrap: pretty; }
-.story p + p { margin-top: 1.1em; }
-.aside { display: grid; align-content: start; gap: 40px; }
-.aside p { max-width: 34em; margin: 10px 0 18px; }
-.skills { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-weight: 600; }
-.photo { margin-top: 64px; }
+/* ---------- opening: the photo, then the words ---------- */
+.opening { position: relative; background: #10161d; color: #fff; }
+.photo { height: min(108vw, 56vh); height: min(108vw, 56svh); }
+.photo img { object-position: 45% 70%; }
+.photo::before, .photo::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; }
+.photo::before { top: 0; height: 8rem; background: linear-gradient(rgb(8 12 18 / 0.86), rgb(8 12 18 / 0.62) 60%, transparent); }
+.photo::after { bottom: 0; height: 5rem; background: linear-gradient(transparent, #10161d); }
+.words { position: relative; z-index: 2; padding: 12px var(--gutter) 44px; }
+.words h1 { font-size: clamp(1.75rem, 8.4vw, 3.25rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.words p { max-width: 34em; margin: 16px 0 22px; line-height: 1.45; text-wrap: pretty; }
+.words :global(.button) { border-color: #fff; }
+.words :global(.button-main) { border-color: var(--label); background: var(--label); color: var(--label-ink); }
+.opening :focus-visible { outline-color: #fff; }
+
+/* ---------- what I do ---------- */
+.rows { max-width: var(--page); margin: 0 auto; padding: 56px var(--gutter); }
+.row + .row { margin-top: 44px; }
+.row h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.row p { max-width: 34em; margin-top: 10px; text-wrap: pretty; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.1em 0.75em; margin-top: 12px; font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.75rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+.next { margin-top: 48px; }
+
+/* ---------- a robot being wrong about the world ---------- */
+.moment { display: flex; align-items: flex-end; min-height: 150vw; padding: 0 var(--gutter) 40px; background: linear-gradient(0deg, rgb(13 15 24 / 0.92), rgb(13 15 24 / 0.8) 15rem, transparent 25rem), #2c2a2b url("/track/slam-phone-day.webp") center top / cover; color: #fff; }
+:global(.dark) .moment { background: linear-gradient(0deg, rgb(8 12 18 / 0.92), rgb(8 12 18 / 0.8) 15rem, transparent 25rem), #0d1218 url("/track/slam-phone-night.webp") center top / cover; }
+.moment p { max-width: 12em; font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+
+@media (max-width: 599px) and (max-height: 740px) {
+  .photo { height: 40vh; height: 40svh; }
+  .photo img { object-position: 45% 40%; }
+  .words { padding-top: 4px; }
+  .words p { margin: 10px 0 16px; line-height: 1.4; }
+}
+
+@media (max-width: 599px) and (max-height: 600px) {
+  .photo { height: 34vh; height: 34svh; }
+}
 
 @media (min-width: 600px) {
-  .layout { margin-top: 3rem; }
-  .story { font-size: 1.1875rem; }
+  .moment { min-height: 100vw; }
+}
+
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
+  .opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; min-height: 100svh; }
+  .photo { grid-column: 2; grid-row: 1; height: auto; min-height: 100%; }
+  .photo::after { top: 0; right: auto; width: 7rem; height: auto; background: linear-gradient(90deg, #10161d, transparent); }
+  .words { grid-column: 1; grid-row: 1; align-self: center; padding: 6rem 1.5rem 3rem max(var(--gutter), calc((200% - var(--page)) / 2 + var(--gutter))); }
+  .words h1 { font-size: clamp(2rem, 3.35vw, 3.375rem); line-height: 1.05; }
+  .words p { margin: 1.5rem 0 2rem; font-size: 1.1875rem; }
+
+  .moment { align-items: center; min-height: 92vh; padding: 4rem var(--side); background: linear-gradient(90deg, rgb(13 15 24 / 0.86), rgb(13 15 24 / 0.66) 32%, transparent 62%), #2c2a2b url("/track/slam-day.webp") 85% center / cover; }
+  :global(.dark) .moment { background: linear-gradient(90deg, rgb(8 12 18 / 0.86), rgb(8 12 18 / 0.62) 32%, transparent 62%), #0d1218 url("/track/slam-night.webp") 85% center / cover; }
+  .moment p { max-width: min(10em, 46vw); }
 }
 
 @media (min-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 3.5rem; margin-top: 4rem; }
-  .story { font-size: 1.25rem; }
-  .photo { margin-top: 5.5rem; }
+  .rows { padding-top: 7rem; padding-bottom: 7rem; }
+  .row { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; align-items: baseline; }
+  .row + .row { margin-top: 4.5rem; }
+  .row h2 { font-size: 1.75rem; }
+  .row p { margin-top: 0; font-size: 1.375rem; line-height: 1.5; }
+  .tools { margin-top: 0; }
+  .next { margin: 4.5rem 0 0 18rem; }
 }
 
-@media (min-width: 1080px) {
-  .layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 5rem; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .words { padding-top: 4.5rem; padding-bottom: 1.25rem; }
+  .words h1 { font-size: clamp(1.375rem, 3.5vw, 2rem); }
+  .words p { margin: 0.625rem 0 0.875rem; font-size: 0.9375rem; line-height: 1.38; }
 }

@@ -5,7 +5,7 @@ import Contact from "../components/Contact";
 
 export default function contact() {
   return (
-    <ContainerBlock title="Contact - Ned Lane">
+    <ContainerBlock title="Contact - Ned Lane" wide>
       {/* Only the form needs reCAPTCHA, and its badge covers the buttons on other pages. */}
       <ReCaptchaProvider>
         <Contact />

@@ -4,34 +4,43 @@ import userData from "@constants/data";
 import CarMedia from "./CarMedia";
 import styles from "./AboutMe.module.css";
 
+const Rows = ({ items }) => items.map(({ title, text }) => (
+  <section key={title} className={styles.row}>
+    <h2>{title}</h2>
+    <p>{text}</p>
+  </section>
+));
+
 export default function AboutMe({ photo }) {
   const { about, skills } = userData;
 
   return (
     <>
-      <h1 className="page-title">{about.title}</h1>
-      <div className={styles.layout}>
-        <div className={styles.story}>
-          {about.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <div className={styles.opening}>
+        {photo && <CarMedia item={photo} fill first className={styles.photo} />}
+        <div className={styles.words}>
+          <h1>{about.title}</h1>
+          <p>{about.opportunities} Available with two weeks&apos; notice.</p>
+          <div className="actions">
+            <a className="button button-main" href={userData.resumeUrl}>View résumé</a>
+            <Link className="button" href="/contact">Get in touch</Link>
+          </div>
         </div>
-        <aside className={styles.aside}>
-          <section>
-            <h2 className="section-title">Job opportunities</h2>
-            <p>{about.opportunities} Available with two weeks&apos; notice.</p>
-            <div className="actions">
-              <a className="button button-main" href={userData.resumeUrl}>View résumé</a>
-              <Link className="button" href="/contact">Get in touch</Link>
-            </div>
-          </section>
-          <section>
-            <h2 className="section-title">Tools I use</h2>
-            <ul className={styles.skills}>
-              {skills.map((skill) => <li key={skill}>{skill}</li>)}
-            </ul>
-          </section>
-        </aside>
       </div>
-      {photo && <CarMedia item={photo} className={styles.photo} />}
+
+      <div className={styles.rows}><Rows items={about.sections} /></div>
+
+      {/* The picture is the page's own SLAM with its LiDAR off: red is where it thinks the car is. */}
+      <div className={styles.moment}><p>{about.highlight}</p></div>
+
+      <div className={styles.rows}>
+        <Rows items={about.more} />
+        <section className={styles.row}>
+          <h2>Tools I use</h2>
+          <ul className={styles.tools}>{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+        </section>
+        <div className={styles.next}><Link className="button button-main" href="/experience">See my experience</Link></div>
+      </div>
     </>
   );
 }
