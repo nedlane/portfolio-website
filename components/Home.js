@@ -6,18 +6,30 @@ import CarMedia from "./CarMedia";
 import styles from "./Home.module.css";
 
 const { hero, overview, stack, work, about } = userData;
-const CAR_FILES = { mesh: "/track/a48.bin.gz", paint: "/track/a48.webp" };
+const CAR_FILES = { mesh: "/track/a48.bin.gz?v=2", paint: "/track/a48.webp?v=2" };
 const NUDGE = { ArrowLeft: [-0.4, 0], ArrowRight: [0.4, 0], ArrowUp: [0, 0.4], ArrowDown: [0, -0.4] };
 
+const Motion = ({ playing, onClick }) => (
+  <button type="button" className={styles.round} onClick={onClick} aria-label={playing ? "Pause motion" : "Play motion"}>
+    <svg viewBox="0 0 20 20" aria-hidden="true">{playing ? <path d="M5 3h4v14H5zM11 3h4v14h-4z" /> : <path d="M5 2.5v15l12-7.5z" />}</svg>
+  </button>
+);
+
 export default function Home({ media }) {
-  const canvas = useRef(null), world = useRef(null), slot = useRef(null), tag = useRef(null), range = useRef(null), scene = useRef(null), still = useRef(false);
+  const canvas = useRef(null), world = useRef(null), slot = useRef(null), controls = useRef(null), tag = useRef(null), range = useRef(null), scene = useRef(null), still = useRef(false);
   const { resolvedTheme } = useTheme();
   const [life, setLife] = useState(0);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(true);
+  const [away, setAway] = useState(false); // past the first screen, where its own pause button is
+  const moving = useRef(true);
+  moving.current = playing;
   const [changed, setChanged] = useState(false);
   const [status, setStatus] = useState("");
-  const [spoken, setSpoken] = useState("");
+  const [spoken, speak] = useState({ text: "", n: 0 });
+  // Counted, so the same sentence is read out again when it happens again.
+  const setSpoken = useCallback((text) => speak((s) => ({ text, n: s.n + 1 })), []);
+  const [solves, setSolves] = useState(0);
   const [invite, setInvite] = useState(null);
   const [lidar, setLidar] = useState(true);
   const [link, setLink] = useState(true);
@@ -28,7 +40,15 @@ export default function Home({ media }) {
   useEffect(() => {
     let gone = false, api = null, inviteTimer = 0, shown = null;
     const cleanups = [];
-    still.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    still.current = calm.matches;
+    // Start paused if motion is unwelcome. After a restart, keep whatever the visitor last chose.
+    if (life === 0 && calm.matches) { moving.current = false; setPlaying(false); }
+    if (life > 0) { setStatus(""); setChanged(false); }
+    // The setting can change while the page is open.
+    const calmed = () => { still.current = calm.matches; setPlaying(!calm.matches); scene.current?.setPlaying(!calm.matches); };
+    calm.addEventListener?.("change", calmed);
+    cleanups.push(() => calm.removeEventListener?.("change", calmed));
 
     import("../lib/track/scene").then(({ createScene }) => {
       if (gone) return;
@@ -36,7 +56,7 @@ export default function Home({ media }) {
         api = createScene(canvas.current, {
           // If the browser takes the graphics away, show the still and start again on a fresh canvas.
           onStatus: (text) => { if (text !== "lost") { setStatus(text); return; } setReady(false); setTimeout(() => !gone && setLife((n) => (n < 5 ? n + 1 : n)), 800); },
-          onChange: ({ changed: now }) => setChanged(now),
+          onChange: ({ changed: now }) => { setChanged(now); setSolves((n) => n + 1); },
           onDrag: (on) => { if (on) { shown = null; setInvite(null); } },
           onFrame: () => {
             const p = shown !== null && tag.current && api?.conePoint(shown);
@@ -53,10 +73,11 @@ export default function Home({ media }) {
       }
       if (!api) return;
       scene.current = api;
-      const carReady = api.loadCar(CAR_FILES);
+      // Someone saving data gets the simple car.
+      const carReady = navigator.connection?.saveData ? Promise.resolve() : api.loadCar(CAR_FILES);
 
       // The hero leaves a gap in its layout for the track. Later steps use a fixed part of the screen.
-      const beside = matchMedia("(min-width: 900px), (orientation: landscape) and (max-height: 500px)");
+      const beside = matchMedia("(min-width: 900px), (min-width: 480px) and (orientation: landscape) and (max-height: 500px)");
       const aim = (step) => {
         const box = canvas.current.getBoundingClientRect();
         if (step === "hero") {
@@ -76,17 +97,20 @@ export default function Home({ media }) {
         aim(next);
         api.setStep(next);
         if (next !== "hero") { shown = null; setInvite(null); clearTimeout(inviteTimer); }
-        if (still.current) { api.run(4); api.resize(); }
+        if (!moving.current) { api.run(4); api.resize(); }
       };
       aim("hero");
       api.setNight(theme.current === "dark", true);
-      if (still.current) { api.run(3.4); setPlaying(false); api.setPlaying(false); }
+      if (!moving.current) { api.setPlaying(false); api.run(3.4); }
       api.resize();
       // The still behind the canvas already shows this car, so wait briefly rather than swap cars in view.
       Promise.race([carReady, new Promise((done) => setTimeout(done, 2500))]).then(() => { if (!gone) setReady(true); });
       if (!still.current) inviteTimer = setTimeout(() => { if (window.scrollY > 60) return; shown = api.invite(); setInvite(shown); }, 500);
       else { shown = api.invite(true); setInvite(shown); }
 
+      const first = new IntersectionObserver(([e]) => setAway(e.boundingClientRect.bottom < 0));
+      first.observe(controls.current);
+      cleanups.push(() => first.disconnect());
       const steps = [...world.current.querySelectorAll("[data-step]")];
       const line = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && go(e.target.dataset.step)), { rootMargin: "-62% 0px -37% 0px" });
       steps.forEach((s) => line.observe(s));
@@ -100,7 +124,7 @@ export default function Home({ media }) {
       window.addEventListener("scroll", scrolled, { passive: true });
       const hidden = () => api.setVisible(open.size > 0 && !document.hidden);
       document.addEventListener("visibilitychange", hidden);
-      const fit = new ResizeObserver(() => { aim(step); api.resize(); });
+      const fit = new ResizeObserver(() => { if (api.dragging()) return; aim(step); api.resize(); });
       fit.observe(canvas.current); fit.observe(slot.current);
       cleanups.push(() => { line.disconnect(); windowed.disconnect(); fit.disconnect(); document.removeEventListener("visibilitychange", hidden); window.removeEventListener("scroll", scrolled); });
       if (process.env.NODE_ENV !== "production") window.__scene = api;
@@ -112,7 +136,7 @@ export default function Home({ media }) {
   useEffect(() => { if (resolvedTheme) scene.current?.setNight(resolvedTheme === "dark", still.current); }, [resolvedTheme, ready]);
 
   // Hold back messages while a cone is moving, so a screen reader hears the outcome and not every step.
-  useEffect(() => { const t = setTimeout(() => (status || changed) && setSpoken(status || "The line is solved again."), 400); return () => clearTimeout(t); }, [status, changed]);
+  useEffect(() => { const t = setTimeout(() => (status || changed) && setSpoken(status || "The line is solved again."), 400); return () => clearTimeout(t); }, [status, changed, solves, setSpoken]);
 
   const toggle = useCallback(() => setPlaying((on) => { scene.current?.setPlaying(!on); return !on; }), []);
 
@@ -124,8 +148,8 @@ export default function Home({ media }) {
     if (NUDGE[key]) { if (api.chosen() < 0) return; api.nudge(...NUDGE[key]); }
     else if (key === "Escape") api.unchoose();
     else if (key === "n" || key === "p") { const c = api.choose(key === "n" ? 1 : -1); setSpoken(`Gate ${c.number} of ${c.total}, ${c.left ? "left" : "right"} cone`); }
-    else if (key === "r") api.reset();
-    else if (key === " ") toggle();
+    else if (key === "r") { api.reset(); setSpoken("The cones are back in place."); }
+    else if (key === " ") { toggle(); setSpoken(playing ? "Motion paused" : "Motion playing"); }
     else return;
     setInvite(null);
     e.preventDefault();
@@ -152,14 +176,12 @@ export default function Home({ media }) {
           <p className={styles.keys} aria-hidden="true">N and P choose a cone, arrows move it, R resets, space pauses</p>
         </div>
         <div className={styles.closing}>
-          <div className={styles.controls}>
+          <div ref={controls} className={styles.controls}>
             <p className={styles.note} aria-hidden="true">{status}</p>
             {ready && (
               <div className={styles.buttons}>
-                {changed && <button type="button" onClick={() => scene.current?.reset()}>Reset cones</button>}
-                <button type="button" className={styles.round} onClick={toggle} aria-label={playing ? "Pause the car" : "Drive the car"}>
-                  <svg viewBox="0 0 20 20" aria-hidden="true">{playing ? <path d="M5 3h4v14H5zM11 3h4v14h-4z" /> : <path d="M5 2.5v15l12-7.5z" />}</svg>
-                </button>
+                {changed && <button type="button" onClick={() => { scene.current?.reset(); setSpoken("The cones are back in place."); slot.current?.focus({ preventScroll: true }); }}>Reset cones</button>}
+                <Motion playing={playing} onClick={toggle} />
               </div>
             )}
           </div>
@@ -172,12 +194,14 @@ export default function Home({ media }) {
         </div>
       </section>
 
+      {/* The car and the clips keep moving further down, so the pause button comes along. */}
+      {ready && away && <div className={`${styles.buttons} ${styles.along}`}><Motion playing={playing} onClick={toggle} /></div>}
       {invite !== null && <p ref={tag} className={styles.tag} aria-hidden="true"><span>Drag a cone</span></p>}
       <p ref={range} className={styles.range} aria-hidden="true"><span>30 m</span></p>
-      <p className="visually-hidden" role="status">{spoken}</p>
+      <p className="visually-hidden" role="status"><span key={spoken.n}>{spoken.text}</span></p>
 
       <section className={styles.breadth}>
-        {media?.hero && <CarMedia item={media.hero} fill className={styles.real} />}
+        {media?.hero && <CarMedia item={media.hero} playing={playing} fill className={styles.real} />}
         <div className={styles.overview}>
           <p>{overview}</p>
         </div>
@@ -200,8 +224,8 @@ export default function Home({ media }) {
 
       {(media?.wide || media?.strip?.length > 0) && (
         <div className={styles.photos}>
-          {media.wide && <CarMedia item={media.wide} fill className={styles.wide} />}
-          {media.strip?.length > 0 && <div className={styles.strip}>{media.strip.map((item) => <CarMedia key={item.src} item={item} fill />)}</div>}
+          {media.wide && <CarMedia item={media.wide} fill sizes="(min-width: 900px) max(100vw, 132vh), max(100vw, 93vh)" className={styles.wide} />}
+          {media.strip?.length > 0 && <div className={styles.strip}>{media.strip.map((item) => <CarMedia key={item.src} item={item} playing={playing} fill />)}</div>}
         </div>
       )}
 
@@ -217,7 +241,7 @@ export default function Home({ media }) {
               </article>
             ))}
           </div>
-          {media?.detail && <CarMedia item={media.detail} fill className={styles.detail} />}
+          {media?.detail && <CarMedia item={media.detail} fill sizes="(min-width: 900px) 58vw, 100vw" className={styles.detail} />}
           <div className={styles.ask}>
             <p>{about.opportunities}</p>
             <div className="actions">

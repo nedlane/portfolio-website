@@ -24,7 +24,8 @@ const policy = [
 module.exports = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: [
+    // The font's name carries a version, so browsers can keep it for good.
+    return [{ source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }, { source: "/(track|car)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }, { source: "/:path*", headers: [
       { key: "Content-Security-Policy", value: policy },
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "DENY" },

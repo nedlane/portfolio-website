@@ -6,7 +6,7 @@
 .photo::before { top: 0; height: 8rem; background: linear-gradient(rgb(8 12 18 / 0.86), rgb(8 12 18 / 0.62) 60%, transparent); }
 .photo::after { bottom: 0; height: 5rem; background: linear-gradient(transparent, #10161d); }
 .words { position: relative; z-index: 2; padding: 12px var(--gutter) 44px; }
-.words h1 { font-size: clamp(1.75rem, 8.4vw, 3.25rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.words h1 { font-size: min(11.5vw, clamp(1.75rem, 8.4vw, 3.25rem)); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
 .words p { max-width: 34em; margin: 16px 0 22px; line-height: 1.45; text-wrap: pretty; }
 .words :global(.button) { border-color: #fff; }
 .words :global(.button-main) { border-color: var(--label); background: var(--label); color: var(--label-ink); }
@@ -40,7 +40,7 @@
   .moment { min-height: 100vw; }
 }
 
-@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
+@media (min-width: 900px), (min-width: 480px) and (orientation: landscape) and (max-height: 500px) {
   .opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; min-height: 100svh; }
   .photo { grid-column: 2; grid-row: 1; height: auto; min-height: 100%; }
   .photo::after { top: 0; right: auto; width: 7rem; height: auto; background: linear-gradient(90deg, #10161d, transparent); }
@@ -63,8 +63,13 @@
   .next { margin: 4.5rem 0 0 18rem; }
 }
 
-@media (orientation: landscape) and (max-height: 500px) {
+@media (min-width: 480px) and (orientation: landscape) and (max-height: 500px) {
   .words { padding-top: 4.5rem; padding-bottom: 1.25rem; }
   .words h1 { font-size: clamp(1.375rem, 3.5vw, 2rem); }
   .words p { margin: 0.625rem 0 0.875rem; font-size: 0.9375rem; line-height: 1.38; }
+}
+
+@media print {
+  .photo { display: none; }
+  .opening, .words, .moment, .rows { display: block; min-height: 0; padding: 0 0 1rem; }
 }

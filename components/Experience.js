@@ -1,11 +1,15 @@
 import React from "react";
 import userData from "@constants/data";
+import CarMedia from "./CarMedia";
 import styles from "./Experience.module.css";
 
-export default function Experience() {
+export default function Experience({ photo }) {
   return (
     <>
-      <h1 className="page-title">Experience</h1>
+      <div className={styles.opening}>
+        {photo && <CarMedia item={photo} fill first sizes="max(100vw, 87vh)" className={styles.photo} />}
+        <h1>Experience</h1>
+      </div>
       <ol className={styles.list}>
         {userData.experience.map((item) => (
           <li key={`${item.company}-${item.title}`}>
@@ -21,8 +25,11 @@ export default function Experience() {
       <section className={styles.education}>
         <h2>Education</h2>
         <div>
-          <h3 className="section-title">Bachelor of Engineering (Software) / Master of Engineering (Software)</h3>
+          <h3>Bachelor of Engineering (Software) / Master of Engineering (Software)</h3>
           <p>The University of Queensland, 2024 to July 2029 (expected)</p>
+          <div className={`actions ${styles.next}`}>
+            <a className="button button-main" href={userData.resumeUrl}>View résumé</a>
+          </div>
         </div>
       </section>
     </>

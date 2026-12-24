@@ -122,9 +122,9 @@ function validateBody(input) {
   }
 
   if (
-    input.data.name.length < 3 ||
+    input.data.name.trim().length < 2 ||
     input.data.email.length < 5 ||
-    input.data.message.length < 10
+    input.data.message.trim().length < 10
   ) {
     return false;
   }
@@ -145,7 +145,8 @@ function validateBody(input) {
 }
 
 function isValidFullName(name) {
-  const nameRegex = /^[a-zA-Z\s\-,.']+$/;
+  // Letters from any language, so José, Zoë and 李 all get through.
+  const nameRegex = /^[\p{L}\p{M}\s\-,.'\u2019]+$/u;
   return nameRegex.test(name);
 }
 

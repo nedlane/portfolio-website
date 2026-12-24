@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/router";
@@ -15,8 +15,17 @@ export default function Navbar() {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
 
+  // The menu sits over the top of each page. With enlarged text it can wrap, so tell the page how tall it is.
+  const header = useRef(null);
+  useEffect(() => {
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const watch = new ResizeObserver(([e]) => document.documentElement.style.setProperty("--header", `${Math.ceil(e.target.getBoundingClientRect().height)}px`));
+    watch.observe(header.current);
+    return () => watch.disconnect();
+  }, []);
+
   return (
-    <header className={styles.header}>
+    <header ref={header} className={styles.header}>
       <Link href="/" className={styles.name}>{userData.name}</Link>
       <nav className={styles.nav} aria-label="Main">
         {PAGES.map(([href, label]) => (
