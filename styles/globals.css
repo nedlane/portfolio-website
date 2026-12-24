@@ -183,3 +183,8 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The badge outlives the contact page when someone moves on without a full page load. */
+body:not(:has(form)) .grecaptcha-badge {
+  display: none !important;
+}

@@ -88,7 +88,9 @@ export default function Contact() {
               Your Name
             </label>
             <input
+              id="name"
               type="text"
+              autoComplete="name"
               className="font-light rounded-md border focus:outline-none py-2 mt-2 px-1 mx-4 focus:ring-2 focus:border-none ring-blue-500"
               name="name"
               value={formData.name}
@@ -100,7 +102,9 @@ export default function Contact() {
               Email
             </label>
             <input
-              type="text"
+              id="email"
+              type="email"
+              autoComplete="email"
               className="font-light rounded-md border focus:outline-none py-2 mt-2 px-1 mx-4 focus:ring-2 focus:border-none ring-blue-500"
               name="email"
               value={formData.email}
@@ -115,8 +119,8 @@ export default function Contact() {
               Message
             </label>
             <textarea
+              id="message"
               rows="4"
-              type="text"
               className="font-light rounded-md border focus:outline-none py-2 mt-2 px-1 mx-4 focus:ring-2 focus:border-none ring-blue-500"
               maxLength="1500"
               name="message"
