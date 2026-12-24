@@ -8,7 +8,7 @@ export default function Experience() {
       <h1 className="page-title">Experience</h1>
       <ol className={styles.list}>
         {userData.experience.map((item) => (
-          <li key={`${item.company}-${item.title}`} className={item.year === "2027" ? styles.upcoming : undefined}>
+          <li key={`${item.company}-${item.title}`}>
             <p className={styles.year}>{item.year}</p>
             <div>
               <h2>{item.title}</h2>

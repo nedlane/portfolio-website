@@ -1,0 +1,216 @@
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useTheme } from "next-themes";
+import userData from "@constants/data";
+import CarMedia from "./CarMedia";
+import styles from "./Home.module.css";
+
+const { hero, overview, stack, work, about, demoNote } = userData;
+const NUDGE = { ArrowLeft: [-0.4, 0], ArrowRight: [0.4, 0], ArrowUp: [0, 0.4], ArrowDown: [0, -0.4] };
+
+export default function Home({ media }) {
+  const canvas = useRef(null), world = useRef(null), slot = useRef(null), tag = useRef(null), scene = useRef(null), still = useRef(false);
+  const { resolvedTheme } = useTheme();
+  const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const [changed, setChanged] = useState(false);
+  const [status, setStatus] = useState("");
+  const [spoken, setSpoken] = useState("");
+  const [invite, setInvite] = useState(null);
+  const [link, setLink] = useState(true);
+  const [allowed, setAllowed] = useState(true);
+  const model = media?.model;
+  const theme = useRef(resolvedTheme);
+  theme.current = resolvedTheme;
+
+  useEffect(() => {
+    let gone = false, api = null, inviteTimer = 0, shown = null;
+    const cleanups = [];
+    still.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    import("../lib/track/scene").then(({ createScene }) => {
+      if (gone) return;
+      try {
+        api = createScene(canvas.current, {
+          onStatus: (text) => (text === "lost" ? setReady(false) : setStatus(text)),
+          onChange: ({ changed: now }) => setChanged(now),
+          onDrag: (on) => { if (on) { shown = null; setInvite(null); } },
+          onFrame: () => {
+            const p = shown !== null && tag.current && api?.conePoint(shown);
+            if (p) tag.current.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
+          },
+        });
+      } catch {
+        api = null;
+      }
+      if (!api) return;
+      scene.current = api;
+      if (model) api.loadCar(model);
+
+      // The hero leaves a gap in its layout for the track. Later steps use a fixed part of the screen.
+      const wide = () => window.innerWidth >= 900;
+      const aim = (step) => {
+        const box = canvas.current.getBoundingClientRect();
+        if (step === "hero") {
+          const s = slot.current.getBoundingClientRect(), top = s.top + window.scrollY;
+          api.frame({ left: s.left / box.width, right: s.right / box.width, top: top / box.height, bottom: (top + s.height) / box.height });
+        } else api.frame(wide() ? { left: 0.42, right: 0.98, top: 0.1, bottom: 0.92 } : { left: 0.05, right: 0.95, top: 0.05, bottom: 0.6 });
+      };
+      let step = "hero";
+      const go = (next) => {
+        if (next === step) return;
+        step = next;
+        setLink(true); setAllowed(true);
+        aim(next);
+        api.setStep(next);
+        if (next !== "hero") { shown = null; setInvite(null); clearTimeout(inviteTimer); }
+        if (still.current) { api.run(4); api.resize(); }
+      };
+      aim("hero");
+      api.setNight(theme.current === "dark", true);
+      if (still.current) { api.run(3.4); setPlaying(false); api.setPlaying(false); }
+      api.resize();
+      setReady(true);
+      if (!still.current) inviteTimer = setTimeout(() => { if (window.scrollY > 60) return; shown = api.invite(); setInvite(shown); }, 500);
+      else { shown = api.invite(true); setInvite(shown); }
+
+      const steps = [...world.current.querySelectorAll("[data-step]")];
+      const line = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && go(e.target.dataset.step)), { rootMargin: "-62% 0px -37% 0px" });
+      steps.forEach((s) => line.observe(s));
+      const open = new Set();
+      const windowed = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? open.add(e.target) : open.delete(e.target)));
+        api.setVisible(open.size > 0 && !document.hidden);
+      });
+      steps.forEach((s) => windowed.observe(s));
+      const scrolled = () => { if (window.scrollY > 60 && shown !== null) { shown = null; setInvite(null); } };
+      window.addEventListener("scroll", scrolled, { passive: true });
+      const hidden = () => api.setVisible(open.size > 0 && !document.hidden);
+      document.addEventListener("visibilitychange", hidden);
+      const fit = new ResizeObserver(() => { aim(step); api.resize(); });
+      fit.observe(canvas.current); fit.observe(slot.current);
+      cleanups.push(() => { line.disconnect(); windowed.disconnect(); fit.disconnect(); document.removeEventListener("visibilitychange", hidden); window.removeEventListener("scroll", scrolled); });
+      if (process.env.NODE_ENV !== "production") window.__scene = api;
+    });
+
+    return () => { gone = true; clearTimeout(inviteTimer); cleanups.forEach((f) => f()); api?.destroy(); scene.current = null; };
+  }, [model]);
+
+  useEffect(() => { if (resolvedTheme) scene.current?.setNight(resolvedTheme === "dark", still.current); }, [resolvedTheme, ready]);
+
+  // Hold back messages while a cone is moving, so a screen reader hears the outcome and not every step.
+  useEffect(() => { const t = setTimeout(() => (status || changed) && setSpoken(status || "The line is solved again."), 400); return () => clearTimeout(t); }, [status, changed]);
+
+  const toggle = useCallback(() => setPlaying((on) => { scene.current?.setPlaying(!on); return !on; }), []);
+
+  const keys = (e) => {
+    const api = scene.current;
+    if (!api || e.ctrlKey || e.metaKey || e.altKey) return;
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (NUDGE[key]) api.nudge(...NUDGE[key]);
+    else if (key === "n" || key === "p") { const c = api.choose(key === "n" ? 1 : -1); setSpoken(`Gate ${c.number} of ${c.total}, ${c.left ? "left" : "right"} cone`); }
+    else if (key === "r") api.reset();
+    else if (key === " ") toggle();
+    else return;
+    setInvite(null);
+    e.preventDefault();
+  };
+
+  return (
+    <div ref={world} className={styles.world}>
+      <div className={`${styles.stage} ${ready ? styles.ready : ""}`} aria-hidden="true"><canvas ref={canvas} /></div>
+
+      <section className={styles.hero} data-step="hero">
+        <div className={styles.opening}>
+          <h1>{hero.headline}</h1>
+          <p className={styles.lead}>{hero.intro.split(/(part-time)/).map((bit) => (bit === "part-time" ? <span key={bit} className={styles.whole}>{bit}</span> : bit))}</p>
+        </div>
+        <div
+          ref={slot}
+          className={styles.slot}
+          tabIndex={ready ? 0 : undefined}
+          role={ready ? "application" : undefined}
+          aria-label={ready ? "Track. Press N or P to choose a cone, arrow keys to move it, R to put the cones back, and space to pause the car." : undefined}
+          onKeyDown={keys}
+          onBlur={() => scene.current?.unchoose()}
+        >
+          <p className={styles.keys} aria-hidden="true">N and P choose a cone, arrows move it, R resets, space pauses</p>
+        </div>
+        <div className={styles.closing}>
+          <div className={styles.controls}>
+            <p className={`${styles.note} ${status ? styles.stopped : ""}`}>{status || demoNote}</p>
+            {ready && (
+              <div className={styles.buttons}>
+                {changed && <button type="button" onClick={() => scene.current?.reset()}>Reset cones</button>}
+                <button type="button" className={styles.round} onClick={toggle} aria-label={playing ? "Pause the car" : "Drive the car"}>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">{playing ? <path d="M5 3h4v14H5zM11 3h4v14h-4z" /> : <path d="M5 2.5v15l12-7.5z" />}</svg>
+                </button>
+              </div>
+            )}
+          </div>
+          <div className={styles.offer}>
+            <div className="actions">
+              <a className="button button-main" href={userData.resumeUrl}>View résumé</a>
+              <Link className="button" href="/contact">Get in touch</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {invite !== null && <p ref={tag} className={styles.tag} aria-hidden="true"><span>Drag a cone</span></p>}
+      <p className="visually-hidden" role="status">{spoken}</p>
+
+      <section className={styles.breadth}>
+        {media?.hero && <CarMedia item={media.hero} fill className={styles.real} />}
+        <div className={styles.overview}>
+          <p>{overview}</p>
+        </div>
+      </section>
+
+      <div className={styles.stack}>
+        {stack.map((item) => (
+          <section key={item.id} id={item.id} className={styles.step} data-step={item.id}>
+            <div className={styles.panel}>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+              {ready && item.demo && <p className={styles.demo}>{item.demo}</p>}
+              {ready && item.id === "actuation" && <button type="button" className="button" onClick={() => { setLink(!link); scene.current?.setLink(!link); setSpoken(link ? "" : "The pose is back, so the car drives on."); }}>{link ? "Lose the pose" : "Get the pose back"}</button>}
+              {ready && item.id === "firmware" && <button type="button" className="button" onClick={() => { setAllowed(!allowed); scene.current?.setAllowed(!allowed); setSpoken(allowed ? "" : "Driving is allowed, so the car drives on."); }}>{allowed ? "Stop the car" : "Allow driving"}</button>}
+              {status && <p className={styles.outcome} aria-hidden="true">{status}</p>}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {(media?.wide || media?.strip?.length > 0) && (
+        <div className={styles.photos}>
+          {media.wide && <CarMedia item={media.wide} fill className={styles.wide} />}
+          {media.strip?.length > 0 && <div className={styles.strip}>{media.strip.map((item) => <CarMedia key={item.src} item={item} />)}</div>}
+        </div>
+      )}
+
+      <section className={styles.around} data-step="around">
+        <div className={styles.aroundInner}>
+          <div className={styles.items}>
+            <h2>Around the car</h2>
+            {work.map((item) => (
+              <article key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                {item.link && <a className="link" href={item.link} aria-label={`View on GitHub: ${item.title}`}>View on GitHub</a>}
+              </article>
+            ))}
+          </div>
+          {media?.detail && <CarMedia item={media.detail} fill className={styles.detail} />}
+          <div className={styles.ask}>
+            <p>{about.opportunities}</p>
+            <div className="actions">
+              <a className="button button-main" href={userData.resumeUrl}>View résumé</a>
+              <Link className="button" href="/contact">Get in touch</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

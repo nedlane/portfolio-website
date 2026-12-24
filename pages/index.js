@@ -1,12 +1,15 @@
 import ContainerBlock from "../components/ContainerBlock";
-import Pipeline from "../components/Pipeline";
-import TeamTools from "../components/TeamTools";
+import Home from "../components/Home";
+import { getMedia } from "../lib/media";
 
-export default function Home() {
+export default function HomePage({ media = null }) {
   return (
-    <ContainerBlock>
-      <Pipeline />
-      <TeamTools />
+    <ContainerBlock wide>
+      <Home media={media} />
     </ContainerBlock>
   );
+}
+
+export function getStaticProps() {
+  return { props: { media: getMedia() } };
 }

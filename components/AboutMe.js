@@ -1,9 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import userData from "@constants/data";
+import CarMedia from "./CarMedia";
 import styles from "./AboutMe.module.css";
 
-export default function AboutMe() {
+export default function AboutMe({ photo }) {
   const { about, skills } = userData;
 
   return (
@@ -30,10 +31,7 @@ export default function AboutMe() {
           </section>
         </aside>
       </div>
-      <figure className={styles.music}>
-        <img src={userData.avatarUrl} alt="Ned Lane playing a keytar on stage" width="1024" height="683" />
-        <figcaption>{about.music}</figcaption>
-      </figure>
+      {photo && <CarMedia item={photo} className={styles.photo} />}
     </>
   );
 }

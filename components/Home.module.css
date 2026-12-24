@@ -1,0 +1,133 @@
+/* One live scene sits still behind the page. Clear sections let it show, solid ones cover it. */
+.world { position: relative; --on-scene: #fff; --scene-ink: #14181c; }
+
+.stage { position: fixed; inset: 0; height: 100vh; height: 100lvh; background: #2c2a2b url("/track/portrait-day.jpg") center / cover; }
+:global(.dark) .stage { background: #0d1218 url("/track/portrait-night.jpg") center / cover; }
+.stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; touch-action: auto; -webkit-tap-highlight-color: transparent; user-select: none; }
+.stage.ready canvas { opacity: 1; }
+
+/* ---------- first screen ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 100px var(--gutter) 16px;
+  color: var(--on-scene);
+  pointer-events: none;
+}
+.hero::before, .hero::after { content: ""; position: absolute; left: 0; right: 0; }
+.hero::before { top: 0; height: 360px; background: linear-gradient(rgb(13 15 24 / 0.8), rgb(13 15 24 / 0.56) 62%, transparent); }
+.hero::after { bottom: 0; height: 190px; background: linear-gradient(transparent, rgb(13 15 24 / 0.72) 42%, rgb(13 15 24 / 0.86)); }
+:global(.dark) .hero::before { background: linear-gradient(rgb(8 12 18 / 0.72), rgb(8 12 18 / 0.5) 62%, transparent); }
+:global(.dark) .hero::after { background: linear-gradient(transparent, rgb(8 12 18 / 0.72) 42%, rgb(8 12 18 / 0.86)); }
+.hero > * { position: relative; z-index: 1; }
+.hero a, .hero button { pointer-events: auto; }
+
+.opening h1 { font-size: clamp(2.375rem, 10.4vw, 3.4rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
+.lead { max-width: 33em; margin-top: 12px; line-height: 1.4; text-wrap: pretty; }
+.whole { white-space: nowrap; }
+.slot { flex: 1; min-height: 320px; margin: 4px 0; border-radius: 8px; outline-color: #fff; }
+.keys { display: none; width: max-content; max-width: 100%; margin: 0 auto; padding: 6px 12px; border-radius: 4px; background: #fff; color: var(--scene-ink); font-size: 0.9375rem; font-weight: 600; }
+.slot:focus-visible .keys { display: block; }
+
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; }
+.note { flex: 1; font-size: 0.8125rem; line-height: 1.35; text-wrap: balance; }
+.note.stopped { font-size: 1rem; font-weight: 700; }
+.buttons { display: flex; flex: none; gap: 8px; }
+.buttons button { min-height: 48px; padding: 0 14px; border-radius: 24px; background: #fff; color: var(--scene-ink); font-weight: 700; }
+.buttons .round { width: 48px; padding: 0 14px; }
+.round svg { display: block; width: 20px; height: 20px; fill: currentColor; }
+.offer { margin-top: 10px; }
+.offer :global(.actions) { margin-top: 12px; }
+.offer :global(.button) { flex: 1; border-color: #fff; text-align: center; }
+.offer :global(.button-main) { border-color: var(--label); background: var(--label); color: var(--label-ink); }
+.hero :focus-visible { outline-color: #fff; }
+
+.tag { position: fixed; top: 0; left: 0; z-index: 2; pointer-events: none; }
+/* Plain words beside the cone that is moving. */
+.tag span { position: absolute; left: 22px; top: -13px; width: max-content; color: #fff; font-weight: 700; text-shadow: 0 0 10px rgb(0 0 0 / 0.95), 0 0 3px rgb(0 0 0 / 0.9); animation: arrive 300ms 250ms both; }
+@keyframes arrive { from { opacity: 0; } }
+
+
+/* ---------- the real car ---------- */
+.breadth { position: relative; background: var(--ground); }
+.real { height: 78vh; height: 78svh; }
+.overview { max-width: 1240px; margin: 0 auto; padding: 64px var(--gutter) 72px; }
+.overview p { max-width: 24em; font-size: clamp(1.5rem, 1.1rem + 2.1vw, 2.75rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.012em; text-wrap: pretty; }
+
+/* ---------- the stack, one layer at a time ---------- */
+.stack { position: relative; color: var(--on-scene); pointer-events: none; }
+.step { display: flex; align-items: flex-end; min-height: 125vh; min-height: 125svh; }
+.panel { position: sticky; bottom: 0; width: 100%; padding: 90px var(--gutter) 26px; background: linear-gradient(transparent, rgb(13 15 24 / 0.8) 80px, rgb(13 15 24 / 0.92)); }
+:global(.dark) .panel { background: linear-gradient(transparent, rgb(8 12 18 / 0.8) 80px, rgb(8 12 18 / 0.92)); }
+.panel h2 { font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.panel p { margin-top: 10px; line-height: 1.45; text-wrap: pretty; }
+.outcome { font-weight: 700; }
+.panel button { margin-top: 16px; border-color: #fff; pointer-events: auto; }
+.panel :focus-visible { outline-color: #fff; }
+
+/* ---------- photos, then back to the scene to finish ---------- */
+.photos { position: relative; background: var(--ground); }
+.wide { height: 62vh; }
+.strip { display: grid; }
+.strip figure { height: 62vw; }
+.strip img { height: 100%; object-fit: cover; }
+.around { position: relative; padding-top: 52vh; color: var(--on-scene); pointer-events: none; }
+.aroundInner { padding: 90px var(--gutter) 0; background: linear-gradient(transparent, rgb(13 15 24 / 0.82) 90px, rgb(13 15 24 / 0.94)); }
+:global(.dark) .aroundInner { background: linear-gradient(transparent, rgb(8 12 18 / 0.8) 90px, rgb(8 12 18 / 0.94)); }
+.around a { pointer-events: auto; }
+.around :focus-visible { outline-color: #fff; }
+.around h2 { font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.items { display: grid; gap: 28px; }
+.items h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.items p { max-width: 32em; margin-top: 4px; }
+.items a { display: inline-block; margin-top: 8px; }
+.detail { height: 60vw; margin: 40px calc(var(--gutter) * -1) 0; }
+.ask { padding-top: 56px; }
+.ask p { max-width: 27em; margin-bottom: 20px; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+.around :global(.button) { border-color: #fff; }
+.around :global(.button-main) { border-color: var(--label); background: var(--label); color: var(--label-ink); }
+
+@media (min-width: 600px) {
+  .ask p { margin-bottom: 28px; font-size: 1.625rem; }
+  .offer :global(.button) { flex: none; }
+}
+
+@media (min-width: 900px) {
+  .hero::before { height: 330px; }
+  .stage { background-image: url("/track/landscape-day.jpg"); }
+  :global(.dark) .stage { background-image: url("/track/landscape-night.jpg"); }
+  .hero { padding: 104px max(var(--gutter), calc((100vw - 1240px) / 2 + var(--gutter))) 32px; }
+  .opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19em); align-items: end; gap: 40px; }
+  .opening h1 { font-size: clamp(2.75rem, 4.85vw, 4.75rem); }
+  .lead { margin: 0 0 6px; font-size: 1.1875rem; }
+  .closing { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .controls { flex: 0 0 auto; flex-direction: row-reverse; gap: 20px; }
+  .note { flex: none; width: 17em; font-size: 0.9375rem; }
+  .note.stopped { width: 16em; font-size: 1rem; }
+  .offer { order: -1; margin: 0; }
+    .tag span { font-size: 1.125rem; }
+
+  .overview { padding-top: 110px; padding-bottom: 120px; }
+
+  .step { align-items: flex-start; min-height: 135vh; }
+  .panel { top: 0; bottom: auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: min(56vw, 860px); height: 100vh; padding: 0 8vw 0 max(var(--gutter), calc((100vw - 1240px) / 2 + var(--gutter))); background: linear-gradient(90deg, rgb(13 15 24 / 0.86), rgb(13 15 24 / 0.7) 60%, transparent); }
+  :global(.dark) .panel { background: linear-gradient(90deg, rgb(8 12 18 / 0.86), rgb(8 12 18 / 0.66) 60%, transparent); }
+  .panel p { max-width: 25em; margin-top: 16px; font-size: 1.25rem; }
+  .panel button { margin-top: 24px; }
+
+  .wide { height: 88vh; }
+  .strip figure { height: 26vw; }
+  .strip { grid-template-columns: repeat(3, 1fr); }
+  .around { padding-top: 0; }
+  .aroundInner { display: grid; grid-template-columns: minmax(0, 31em) minmax(0, 1fr); gap: 0 64px; min-height: 100vh; padding: 120px max(var(--gutter), calc((100vw - 1240px) / 2 + var(--gutter))) 0; background: linear-gradient(90deg, rgb(13 15 24 / 0.92), rgb(13 15 24 / 0.74) 45%, transparent 78%); }
+  :global(.dark) .aroundInner { background: linear-gradient(90deg, rgb(8 12 18 / 0.92), rgb(8 12 18 / 0.72) 45%, transparent 78%); }
+  .items { gap: 32px; }
+  .items h2 { margin-bottom: 12px; }
+  .items h3 { font-size: 1.625rem; }
+  .items p { font-size: 1.125rem; }
+  .detail { align-self: stretch; height: auto; min-height: 520px; margin: 0; }
+  .ask { grid-column: 1 / -1; max-width: 50em; padding-top: 88px; }
+}

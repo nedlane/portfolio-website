@@ -38,3 +38,6 @@ yarn-error.log*
 
 # Private career research and application drafts
 /career/
+
+# Photos and video of the car. Not published until Ned approves the picks.
+/public/car/
