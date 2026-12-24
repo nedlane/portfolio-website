@@ -11,7 +11,7 @@ export default function ContainerBlock({ children, wide = false, ...customMeta }
   const meta = {
     title: `Ned Lane | ${userData.designation}`,
     description: userData.description,
-    image: `${userData.siteUrl}/track/share.jpg`,
+    image: `${userData.siteUrl}/track/share.jpg?v=3`,
     type: "website",
     ...customMeta,
   };

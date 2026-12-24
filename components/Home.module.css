@@ -1,8 +1,8 @@
 /* One live scene sits still behind the page. Clear sections let it show, solid ones cover it. */
 .world { position: relative; --on-scene: #fff; --scene-ink: #14181c; }
 
-.stage { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; background: #2c2a2b url("/track/portrait-day.jpg") center / cover; }
-:global(.dark) .stage { background: #0d1218 url("/track/portrait-night.jpg") center / cover; }
+.stage { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; background: #2c2a2b url("/track/portrait-day.jpg?v=3") center / cover; }
+:global(.dark) .stage { background: #0d1218 url("/track/portrait-night.jpg?v=3") center / cover; }
 .stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; touch-action: auto; -webkit-tap-highlight-color: transparent; user-select: none; }
 .stage.ready canvas { opacity: 1; }
 
@@ -103,8 +103,8 @@
 
 @media (min-width: 900px) {
   .hero::before { height: 20.625rem; }
-  .stage { background-image: url("/track/landscape-day.jpg"); }
-  :global(.dark) .stage { background-image: url("/track/landscape-night.jpg"); }
+  .stage { background-image: url("/track/landscape-day.jpg?v=3"); }
+  :global(.dark) .stage { background-image: url("/track/landscape-night.jpg?v=3"); }
   .hero { padding: 6.5rem var(--side) 2rem; }
   .opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19em); align-items: end; gap: 2.5rem; }
   .opening h1 { font-size: clamp(2.75rem, 4.85vw, 4.75rem); }
@@ -173,8 +173,8 @@
 
 /* Phones on their side: words on the left, track on the right. */
 @media (min-width: 480px) and (orientation: landscape) and (max-height: 500px) {
-  .stage { background-image: url("/track/landscape-day.jpg"); }
-  :global(.dark) .stage { background-image: url("/track/landscape-night.jpg"); }
+  .stage { background-image: url("/track/landscape-day.jpg?v=3"); }
+  :global(.dark) .stage { background-image: url("/track/landscape-night.jpg?v=3"); }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 0 24px; padding: max(4.5rem, calc(var(--header, 0px) + 4px)) var(--side) 0.875rem; }
   .hero::before { bottom: 0; right: 40%; height: auto; background: linear-gradient(90deg, rgb(13 15 24 / 0.88), rgb(13 15 24 / 0.74) 65%, transparent); }
   :global(.dark) .hero::before { background: linear-gradient(90deg, rgb(8 12 18 / 0.88), rgb(8 12 18 / 0.72) 65%, transparent); }
