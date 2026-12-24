@@ -1,7 +1,7 @@
 // Everything the pages load comes from this site, apart from Google's reCAPTCHA on the contact page.
 // The hash is the small inline script from next-themes that sets light or dark before the first paint.
-// It changes if next-themes is updated, and browsers print the new one in the console.
-const THEME_SCRIPT = "'sha256-cd+HpnSsLaEz1lKWBNn+k+xOe1m2p5ZgfjoyNvHy9eU='";
+// It changes if next-themes or the default theme does, and browsers print the new one in the console.
+const THEME_SCRIPT = "'sha256-ajLvBa5Ur+hqZI0uwiHWuQhxljkv0lQHhfrIecjsJQo='";
 const RECAPTCHA = "https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/";
 const development = process.env.NODE_ENV === "development";
 // Vercel adds its comment toolbar to preview builds.

@@ -5,13 +5,13 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import userData from "@constants/data";
 
-export default function ContainerBlock({ children, wide = false, ...customMeta }) {
+export default function ContainerBlock({ children, wide = false, scene = false, ...customMeta }) {
   const router = useRouter();
   const address = `${userData.siteUrl}${router.asPath.split(/[?#]/)[0]}`; // the page itself, without any tracking tags
   const meta = {
     title: `Ned Lane | ${userData.designation}`,
     description: userData.description,
-    image: `${userData.siteUrl}/track/share.jpg?v=3`,
+    image: `${userData.siteUrl}/track/share.jpg?v=4`,
     type: "website",
     ...customMeta,
   };
@@ -41,11 +41,11 @@ export default function ContainerBlock({ children, wide = false, ...customMeta }
       </Head>
       <a className="skip-link" href="#content">Skip to content</a>
       {wide ? (
-        <>
+        <div className={scene ? "on-scene" : undefined}>
           <div className="page over-scene"><Navbar /></div>
           <main id="content">{children}</main>
           <div className="page above-scene"><Footer /></div>
-        </>
+        </div>
       ) : (
         <div className="page">
           <Navbar />

@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import userData from "@constants/data";
 import CarMedia from "./CarMedia";
 import styles from "./Experience.module.css";
@@ -7,31 +8,33 @@ export default function Experience({ photo }) {
   return (
     <>
       <div className={styles.opening}>
-        {photo && <CarMedia item={photo} fill first sizes="max(100vw, 87vh)" className={styles.photo} />}
+        {photo && <CarMedia item={photo} fill first className={styles.photo} sizes="max(100vw, 87vh)" />}
         <h1>Experience</h1>
       </div>
-      <ol className={styles.list}>
-        {userData.experience.map((item) => (
-          <li key={`${item.company}-${item.title}`}>
-            <p className={styles.year}>{item.year}</p>
-            <div>
-              <h2>{item.title}</h2>
-              <p className={styles.company}><a className="link" href={item.companyLink}>{item.company}</a></p>
-              {item.desc && <p className={styles.description}>{item.desc}</p>}
-            </div>
-          </li>
+      <div className={styles.places}>
+        {userData.experience.map(({ place, link, roles }) => (
+          <section key={place} className={styles.place}>
+            <h2><a href={link}>{place}</a></h2>
+            <ol>
+              {roles.map(({ title, year, text, led, more }) => (
+                <li key={title}>
+                  <div className={styles.role}>
+                    <h3>{title}</h3>
+                    <p>{year}</p>
+                  </div>
+                  {text && <p className={styles.text}>{text}</p>}
+                  {led && <ul className={styles.led}>{led.map((item) => <li key={item}>{item}</li>)}</ul>}
+                  {more && <p className={styles.text}>{more}</p>}
+                </li>
+              ))}
+            </ol>
+          </section>
         ))}
-      </ol>
-      <section className={styles.education}>
-        <h2>Education</h2>
-        <div>
-          <h3>Bachelor of Engineering (Software) / Master of Engineering (Software)</h3>
-          <p>The University of Queensland, 2024 to July 2029 (expected)</p>
-          <div className={`actions ${styles.next}`}>
-            <a className="button button-main" href={userData.resumeUrl}>View résumé</a>
-          </div>
+        <div className={`actions ${styles.next}`}>
+          <a className="button button-main" href={userData.resumeUrl}>View résumé</a>
+          <Link className="button" href="/contact">Get in touch</Link>
         </div>
-      </section>
+      </div>
     </>
   );
 }

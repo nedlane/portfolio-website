@@ -4,7 +4,7 @@ import { getMedia } from "../lib/media";
 
 export default function HomePage({ media = null }) {
   return (
-    <ContainerBlock wide>
+    <ContainerBlock wide scene>
       <Home media={media} />
     </ContainerBlock>
   );

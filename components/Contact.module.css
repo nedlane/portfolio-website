@@ -1,10 +1,10 @@
-/* The car waits on the track behind the page. Dark in both themes, like the home page. */
-.world { --ink: #fff; --ground: #0d1218; --field: rgb(8 12 18 / 0.72); position: relative; --sky: #21242e; background: var(--sky); color: #fff; color-scheme: dark; }
-:global(.dark) .world { --sky: #0b1118; }
-.world :focus-visible { outline-color: #fff; }
-.scene { position: absolute; top: 0; left: 0; right: 0; height: calc(27rem - 176px + 88vw); background: url("/track/contact-phone-day.webp?v=3") center bottom / 100% auto no-repeat; }
-:global(.dark) .scene { background-image: url("/track/contact-phone-night.webp?v=3"); }
-.scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(transparent, var(--sky)); }
+/* The car waits on the track behind the page. */
+.world { --ink: var(--on-scene); --field: rgb(255 255 255 / 0.72); --sky: var(--haze); --floor: #dbe2e5; position: relative; background: var(--floor); color: var(--ink); }
+:global(.dark) .world { --field: rgb(20 25 38 / 0.6); --floor: #262a38; }
+.world :focus-visible { outline-color: var(--on-scene); }
+.scene { position: absolute; top: 0; left: 0; right: 0; height: calc(27rem - 176px + 88vw); background: var(--sky) url("/track/contact-phone-day.webp?v=4") center bottom / 100% auto no-repeat; }
+:global(.dark) .scene { background-image: url("/track/contact-phone-night.webp?v=4"); }
+.scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(transparent, var(--floor)); }
 .layout { position: relative; }
 .words { min-height: calc(27rem - 176px + 88vw); padding: max(6.5rem, calc(var(--header, 0px) + 4px)) var(--gutter) 0; }
 .words h1 { font-size: min(13vw, clamp(2.125rem, 10vw, 3.4rem)); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
@@ -45,16 +45,16 @@
 .form button[type="submit"]:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
 @media (min-width: 600px) {
-  .scene { height: 700px; background-image: url("/track/contact-day.webp?v=3"); background-position: 8% bottom; background-size: cover; }
-  :global(.dark) .scene { background-image: url("/track/contact-night.webp?v=3"); }
+  .scene { height: 700px; background-image: url("/track/contact-day.webp?v=4"); background-position: 8% bottom; background-size: cover; }
+  :global(.dark) .scene { background-image: url("/track/contact-night.webp?v=4"); }
   .words { min-height: 680px; padding-top: 7rem; }
 }
 
 @media (min-width: 900px), (min-width: 480px) and (orientation: landscape) and (max-height: 500px) {
-  .scene { position: fixed; bottom: 0; height: 100vh; height: 100lvh; background-image: url("/track/contact-day.webp?v=3"); background-position: 34% bottom; background-size: cover; }
-  :global(.dark) .scene { background-image: url("/track/contact-night.webp?v=3"); }
+  .scene { position: fixed; bottom: 0; height: 100vh; height: 100lvh; background-image: url("/track/contact-day.webp?v=4"); background-position: 34% bottom; background-size: cover; }
+  :global(.dark) .scene { background-image: url("/track/contact-night.webp?v=4"); }
   /* Shade under the form, so its labels never sit on a bright patch of track. */
-  .scene::after { top: 0; left: 40%; height: auto; background: linear-gradient(90deg, transparent, rgb(8 12 18 / 0.72) 45%, rgb(8 12 18 / 0.8)); }
+  .scene::after { top: 0; left: 40%; height: auto; background: linear-gradient(90deg, transparent, rgb(var(--wash) / calc(0.72 * var(--veil))) 45%, rgb(var(--wash) / calc(0.8 * var(--veil)))); }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; min-height: 100vh; min-height: 100svh; padding: 0 var(--side); }
   .words { min-height: 0; padding: 8.5rem 0 0; }
   .words h1 { font-size: clamp(2.5rem, 4.6vw, 4.5rem); }
@@ -97,8 +97,8 @@
 
 /* Super-ultrawide: show the whole picture and let its sides fade into the dark. */
 @media (min-width: 900px) and (min-aspect-ratio: 5/2) and (min-height: 501px) {
-  .scene { background-image: linear-gradient(90deg, var(--sky) calc(50% - 118vh), transparent calc(50% - 80vh), transparent calc(50% + 80vh), var(--sky) calc(50% + 118vh)), url("/track/contact-day.webp?v=3"); background-position: center bottom; background-size: cover, auto 100%; }
-  :global(.dark) .scene { background-image: linear-gradient(90deg, var(--sky) calc(50% - 118vh), transparent calc(50% - 80vh), transparent calc(50% + 80vh), var(--sky) calc(50% + 118vh)), url("/track/contact-night.webp?v=3"); }
+  .scene { background-image: linear-gradient(90deg, var(--sky) calc(50% - 118vh), transparent calc(50% - 80vh), transparent calc(50% + 80vh), var(--sky) calc(50% + 118vh)), url("/track/contact-day.webp?v=4"); background-position: center bottom; background-size: cover, auto 100%; }
+  :global(.dark) .scene { background-image: linear-gradient(90deg, var(--sky) calc(50% - 118vh), transparent calc(50% - 80vh), transparent calc(50% + 80vh), var(--sky) calc(50% + 118vh)), url("/track/contact-night.webp?v=4"); }
 }
 
 @media print {
