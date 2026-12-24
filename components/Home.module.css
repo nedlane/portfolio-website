@@ -1,8 +1,9 @@
 /* One live scene sits still behind the page. Clear sections let it show, solid ones cover it. */
-.world { position: relative; --on-scene: #fff; --scene-ink: #14181c; }
+.world { position: relative; --scene-ink: #14181c; --mark: #075f6b; }
+:global(.dark) .world { --mark: #a9fff0; }
 
-.stage { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; background: #2c2a2b url("/track/portrait-day.jpg?v=3") center / cover; }
-:global(.dark) .stage { background: #0d1218 url("/track/portrait-night.jpg?v=3") center / cover; }
+.stage { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; background: var(--haze) url("/track/portrait-day.jpg?v=4") center / cover; }
+:global(.dark) .stage { background: var(--haze) url("/track/portrait-night.jpg?v=4") center / cover; }
 .stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; touch-action: auto; -webkit-tap-highlight-color: transparent; user-select: none; }
 .stage.ready canvas { opacity: 1; }
 
@@ -18,17 +19,15 @@
   pointer-events: none;
 }
 .hero::before, .hero::after { content: ""; position: absolute; left: 0; right: 0; }
-.hero::before { top: 0; height: 360px; background: linear-gradient(rgb(13 15 24 / 0.8), rgb(13 15 24 / 0.56) 62%, transparent); }
-.hero::after { bottom: 0; height: 11.875rem; background: linear-gradient(transparent, rgb(13 15 24 / 0.72) 42%, rgb(13 15 24 / 0.86)); }
-:global(.dark) .hero::before { background: linear-gradient(rgb(8 12 18 / 0.72), rgb(8 12 18 / 0.5) 62%, transparent); }
-:global(.dark) .hero::after { background: linear-gradient(transparent, rgb(8 12 18 / 0.72) 42%, rgb(8 12 18 / 0.86)); }
+.hero::before { top: 0; height: 360px; background: linear-gradient(rgb(var(--wash) / calc(0.8 * var(--veil))), rgb(var(--wash) / calc(0.56 * var(--veil))) 62%, transparent); }
+.hero::after { bottom: 0; height: 11.875rem; background: linear-gradient(transparent, rgb(var(--wash) / calc(0.72 * var(--veil))) 42%, rgb(var(--wash) / calc(0.86 * var(--veil)))); }
 .hero > * { position: relative; z-index: 1; }
 .hero a, .hero button { pointer-events: auto; }
 
 .opening h1 { font-size: min(13vw, clamp(2.375rem, 10.4vw, 3.4rem)); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
 .lead { max-width: 33em; margin-top: 12px; line-height: 1.4; text-wrap: pretty; }
 .whole { white-space: nowrap; }
-.slot { flex: 1; min-height: 260px; margin: 4px 0; border-radius: 8px; outline-color: #fff; }
+.slot { flex: 1; min-height: 260px; margin: 4px 0; border-radius: 8px; outline-color: var(--on-scene); }
 .keys { display: none; width: max-content; max-width: 100%; margin: 0 auto; padding: 6px 12px; border-radius: 4px; background: #fff; color: var(--scene-ink); font-size: 0.9375rem; font-weight: 600; }
 .slot:focus-visible .keys { display: block; }
 
@@ -41,19 +40,19 @@
 .round svg { display: block; width: 1.25rem; height: 1.25rem; fill: currentColor; }
 .along { position: fixed; top: 1rem; right: max(var(--gutter), env(safe-area-inset-right)); z-index: 4; pointer-events: auto; }
 .along button { border: 1px solid rgb(0 0 0 / 0.35); }
-.along :focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px #14181c; }
+.along :focus-visible { outline-color: var(--on-scene); box-shadow: 0 0 0 6px #14181c; }
 .offer { margin-top: 10px; }
 .offer :global(.actions) { margin-top: 12px; }
-.offer :global(.button) { flex: 1; border-color: #fff; text-align: center; }
+.offer :global(.button) { flex: 1; border-color: var(--on-scene); text-align: center; }
 .offer :global(.button-main) { border-color: var(--label); background: var(--label); color: var(--label-ink); }
-.hero :focus-visible { outline-color: #fff; }
+.hero :focus-visible { outline-color: var(--on-scene); }
 
 .tag { position: fixed; top: 0; left: 0; z-index: 2; pointer-events: none; }
 /* Plain words beside the cone that is moving. */
-.tag span { position: absolute; left: 22px; top: -13px; width: max-content; color: #fff; font-weight: 700; text-shadow: 0 0 10px rgb(0 0 0 / 0.95), 0 0 3px rgb(0 0 0 / 0.9); animation: arrive 300ms 250ms both; }
+.tag span { position: absolute; left: 22px; top: -13px; width: max-content; color: var(--on-scene); font-weight: 700; text-shadow: 0 0 8px rgb(var(--wash)), 0 0 3px rgb(var(--wash)); animation: arrive 300ms 250ms both; }
 .tag.flip span { right: 22px; left: auto; }
 .range { position: fixed; top: 0; left: 0; z-index: 0; visibility: hidden; pointer-events: none; }
-.range span { position: absolute; left: 10px; top: -28px; width: max-content; color: #a9fff0; font-size: 1.125rem; font-weight: 700; text-shadow: 0 0 10px rgb(0 0 0 / 0.9), 0 0 3px rgb(0 0 0 / 0.8); }
+.range span { position: absolute; left: 10px; top: -28px; width: max-content; color: var(--mark); font-size: 1.125rem; font-weight: 700; text-shadow: 0 0 8px rgb(var(--wash)), 0 0 3px rgb(var(--wash)); }
 @keyframes arrive { from { opacity: 0; } }
 
 
@@ -64,16 +63,17 @@
 .overview p { max-width: 24em; font-size: clamp(1.5rem, 1.1rem + 2.1vw, 2.75rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.012em; text-wrap: pretty; }
 
 /* ---------- the stack, one layer at a time ---------- */
-.stack { position: relative; color: var(--on-scene); pointer-events: none; }
+.stack { --veil: var(--veil-words); position: relative; color: var(--on-scene); pointer-events: none; }
+/* On phones the words sit right over passing cones, so they need more behind them. */
+:global(.dark) .stack { --veil: 0.84; }
 .step { display: flex; align-items: flex-end; min-height: 125vh; min-height: 125svh; }
-.panel { position: sticky; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 90px var(--gutter) 26px; background: linear-gradient(transparent, rgb(13 15 24 / 0.8) 80px, rgb(13 15 24 / 0.92)); }
-:global(.dark) .panel { background: linear-gradient(transparent, rgb(8 12 18 / 0.8) 80px, rgb(8 12 18 / 0.92)); }
+.panel { position: sticky; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 168px var(--gutter) 26px; background: linear-gradient(transparent, rgb(var(--wash) / calc(0.12 * var(--veil))) 40px, rgb(var(--wash) / calc(0.42 * var(--veil))) 86px, rgb(var(--wash) / calc(0.72 * var(--veil))) 128px, rgb(var(--wash) / calc(0.86 * var(--veil))) 168px, rgb(var(--wash) / calc(0.94 * var(--veil)))); }
 .panel h2 { font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
 .panel p { max-width: 36em; margin-top: 10px; line-height: 1.45; text-wrap: pretty; }
 /* The message goes above the button here, so the button stays under the thumb that pressed it. */
 .outcome { font-weight: 700; }
-.panel button { order: 1; margin-top: 16px; border-color: #fff; pointer-events: auto; }
-.panel :focus-visible { outline-color: #fff; }
+.panel button { order: 1; margin-top: 16px; border-color: var(--on-scene); pointer-events: auto; }
+.panel :focus-visible { outline-color: var(--on-scene); }
 
 /* ---------- photos, then back to the scene to finish ---------- */
 .photos { position: relative; background: var(--ground); }
@@ -81,10 +81,9 @@
 .strip { display: grid; }
 .strip figure { height: 62vw; }
 .around { position: relative; padding-top: 52vh; color: var(--on-scene); pointer-events: none; }
-.aroundInner { padding: 90px var(--gutter) 0; background: linear-gradient(transparent, rgb(13 15 24 / 0.82) 90px, rgb(13 15 24 / 0.94)); }
-:global(.dark) .aroundInner { background: linear-gradient(transparent, rgb(8 12 18 / 0.8) 90px, rgb(8 12 18 / 0.94)); }
+.aroundInner { --veil: 0.95; padding: 90px var(--gutter) 0; background: linear-gradient(transparent, rgb(var(--wash) / calc(0.82 * var(--veil))) 90px, rgb(var(--wash) / calc(0.94 * var(--veil)))); }
 .around a { pointer-events: auto; }
-.around :focus-visible { outline-color: #fff; }
+.around :focus-visible { outline-color: var(--on-scene); }
 .around h2 { font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
 .items { display: grid; gap: 28px; }
 .items h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
@@ -93,7 +92,7 @@
 .detail { height: 60vw; margin: 40px calc(var(--gutter) * -1) 0; }
 .ask { padding-top: 56px; }
 .ask p { max-width: 27em; margin-bottom: 20px; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
-.around :global(.button) { border-color: #fff; }
+.around :global(.button) { border-color: var(--on-scene); }
 .around :global(.button-main) { border-color: var(--label); background: var(--label); color: var(--label-ink); }
 
 @media (min-width: 600px) {
@@ -103,8 +102,8 @@
 
 @media (min-width: 900px) {
   .hero::before { height: 20.625rem; }
-  .stage { background-image: url("/track/landscape-day.jpg?v=3"); }
-  :global(.dark) .stage { background-image: url("/track/landscape-night.jpg?v=3"); }
+  .stage { background-image: url("/track/landscape-day.jpg?v=4"); }
+  :global(.dark) .stage { background-image: url("/track/landscape-night.jpg?v=4"); }
   .hero { padding: 6.5rem var(--side) 2rem; }
   .opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19em); align-items: end; gap: 2.5rem; }
   .opening h1 { font-size: clamp(2.75rem, 4.85vw, 4.75rem); }
@@ -118,10 +117,10 @@
   .overview { padding-top: 6.875rem; padding-bottom: 7.5rem; }
 
   /* The text column is as wide as it wants to be, then the shade behind it fades into the scene. */
-  .stack { --measure: min(31.25rem, 42vw); --fade: 20vw; }
+  .stack { --measure: min(31.25rem, 42vw); --fade: 34vw; }
+  :global(.dark) .stack { --veil: var(--veil-words); }
   .step { align-items: flex-start; min-height: 135vh; }
-  .panel { top: 0; bottom: auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: calc(var(--side) + var(--measure) + var(--fade)); min-height: 100vh; padding: 1.5rem var(--fade) 1.5rem var(--side); background: linear-gradient(90deg, rgb(13 15 24 / 0.88), rgb(13 15 24 / 0.72) calc(100% - var(--fade)), rgb(13 15 24 / 0.5) calc(100% - var(--fade) * 0.68), rgb(13 15 24 / 0.18) calc(100% - var(--fade) * 0.3), transparent); }
-  :global(.dark) .panel { background: linear-gradient(90deg, rgb(8 12 18 / 0.88), rgb(8 12 18 / 0.7) calc(100% - var(--fade)), rgb(8 12 18 / 0.48) calc(100% - var(--fade) * 0.68), rgb(8 12 18 / 0.17) calc(100% - var(--fade) * 0.3), transparent); }
+  .panel { top: 0; bottom: auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: calc(var(--side) + var(--measure) + var(--fade)); min-height: 100vh; padding: 1.5rem var(--fade) 1.5rem var(--side); background: linear-gradient(90deg, rgb(var(--wash) / calc(0.88 * var(--veil))), rgb(var(--wash) / calc(0.76 * var(--veil))) calc(100% - var(--fade) * 1.05), rgb(var(--wash) / calc(0.62 * var(--veil))) calc(100% - var(--fade) * 0.8), rgb(var(--wash) / calc(0.4 * var(--veil))) calc(100% - var(--fade) * 0.56), rgb(var(--wash) / calc(0.19 * var(--veil))) calc(100% - var(--fade) * 0.32), rgb(var(--wash) / calc(0.06 * var(--veil))) calc(100% - var(--fade) * 0.13), transparent); }
   .panel p { margin-top: 1rem; font-size: 1.25rem; }
   .panel button { order: 0; margin-top: 1.5rem; }
   /* Hangs below the button without taking up room, so the button stays put when it is pressed. */
@@ -132,8 +131,7 @@
   .strip figure:only-child { height: min(42vw, 88vh); }
   .strip { grid-template-columns: repeat(auto-fit, minmax(26vw, 1fr)); }
   .around { padding-top: 0; }
-  .aroundInner { display: grid; grid-template-columns: minmax(0, 31em) minmax(0, 1fr); gap: 0 4rem; min-height: 100vh; padding: 7.5rem var(--side) 0; background: linear-gradient(90deg, rgb(13 15 24 / 0.92), rgb(13 15 24 / 0.74) 45%, transparent 78%); }
-  :global(.dark) .aroundInner { background: linear-gradient(90deg, rgb(8 12 18 / 0.92), rgb(8 12 18 / 0.72) 45%, transparent 78%); }
+  .aroundInner { display: grid; grid-template-columns: minmax(0, 31em) minmax(0, 1fr); gap: 0 4rem; min-height: 100vh; padding: 7.5rem var(--side) 0; background: linear-gradient(90deg, rgb(var(--wash) / calc(0.92 * var(--veil))), rgb(var(--wash) / calc(0.74 * var(--veil))) 45%, transparent 78%); }
   .items { gap: 2rem; }
   .items h2 { margin-bottom: 0.75rem; }
   .items h3 { font-size: 1.625rem; }
@@ -173,11 +171,10 @@
 
 /* Phones on their side: words on the left, track on the right. */
 @media (min-width: 480px) and (orientation: landscape) and (max-height: 500px) {
-  .stage { background-image: url("/track/landscape-day.jpg?v=3"); }
-  :global(.dark) .stage { background-image: url("/track/landscape-night.jpg?v=3"); }
+  .stage { background-image: url("/track/landscape-day.jpg?v=4"); }
+  :global(.dark) .stage { background-image: url("/track/landscape-night.jpg?v=4"); }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 0 24px; padding: max(4.5rem, calc(var(--header, 0px) + 4px)) var(--side) 0.875rem; }
-  .hero::before { bottom: 0; right: 40%; height: auto; background: linear-gradient(90deg, rgb(13 15 24 / 0.88), rgb(13 15 24 / 0.74) 65%, transparent); }
-  :global(.dark) .hero::before { background: linear-gradient(90deg, rgb(8 12 18 / 0.88), rgb(8 12 18 / 0.72) 65%, transparent); }
+  .hero::before { bottom: 0; right: 40%; height: auto; background: linear-gradient(90deg, rgb(var(--wash) / calc(0.88 * var(--veil))), rgb(var(--wash) / calc(0.74 * var(--veil))) 65%, transparent); }
   .hero::after { display: none; }
   .opening { display: block; align-self: center; }
   .opening h1 { font-size: clamp(1.5rem, 3.9vw, 2.25rem); line-height: 1.02; }
@@ -190,10 +187,10 @@
   .offer :global(.actions) { flex-wrap: nowrap; margin: 0; gap: 8px; }
   .offer :global(.button) { flex: none; padding: 9px 13px; }
 
-  .stack { --measure: min(27rem, 46vw); --fade: 18vw; }
+  .stack { --measure: min(27rem, 46vw); --fade: 28vw; }
+  :global(.dark) .stack { --veil: var(--veil-words); }
   .step { align-items: flex-start; min-height: 170vh; }
-  .panel { top: 0; bottom: auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: calc(var(--side) + var(--measure) + var(--fade)); min-height: 100vh; min-height: 100svh; padding: 1rem var(--fade) 1rem var(--side); background: linear-gradient(90deg, rgb(13 15 24 / 0.88), rgb(13 15 24 / 0.72) calc(100% - var(--fade)), rgb(13 15 24 / 0.5) calc(100% - var(--fade) * 0.68), rgb(13 15 24 / 0.18) calc(100% - var(--fade) * 0.3), transparent); }
-  :global(.dark) .panel { background: linear-gradient(90deg, rgb(8 12 18 / 0.88), rgb(8 12 18 / 0.7) calc(100% - var(--fade)), rgb(8 12 18 / 0.48) calc(100% - var(--fade) * 0.68), rgb(8 12 18 / 0.17) calc(100% - var(--fade) * 0.3), transparent); }
+  .panel { top: 0; bottom: auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: calc(var(--side) + var(--measure) + var(--fade)); min-height: 100vh; min-height: 100svh; padding: 1rem var(--fade) 1rem var(--side); background: linear-gradient(90deg, rgb(var(--wash) / calc(0.88 * var(--veil))), rgb(var(--wash) / calc(0.76 * var(--veil))) calc(100% - var(--fade) * 1.05), rgb(var(--wash) / calc(0.62 * var(--veil))) calc(100% - var(--fade) * 0.8), rgb(var(--wash) / calc(0.4 * var(--veil))) calc(100% - var(--fade) * 0.56), rgb(var(--wash) / calc(0.19 * var(--veil))) calc(100% - var(--fade) * 0.32), rgb(var(--wash) / calc(0.06 * var(--veil))) calc(100% - var(--fade) * 0.13), transparent); }
   .panel h2 { font-size: 1.75rem; }
   .panel p { margin-top: 8px; font-size: 1rem; line-height: 1.38; }
   .panel button { margin-top: 12px; }

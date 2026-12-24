@@ -6,7 +6,9 @@ import CarMedia from "./CarMedia";
 import styles from "./Home.module.css";
 
 const { hero, overview, stack, work, about } = userData;
-const CAR_FILES = { mesh: "/track/a48.bin.gz?v=3", paint: "/track/a48.webp?v=3" };
+const CAR_FILES = { mesh: "/track/a48.bin.gz?v=4", paint: "/track/a48.webp?v=4" };
+// The label goes on the other side of its cone when the car is where it would be.
+const covered = (p, car) => car && car[0] > p[0] && car[0] - p[0] < 190 && Math.abs(car[1] - p[1]) < 60;
 const NUDGE = { ArrowLeft: [-0.4, 0], ArrowRight: [0.4, 0], ArrowUp: [0, 0.4], ArrowDown: [0, -0.4] };
 
 const Motion = ({ playing, onClick }) => (
@@ -62,7 +64,7 @@ export default function Home({ media }) {
             const p = shown !== null && tag.current && api?.conePoint(shown);
             if (p) {
               tag.current.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
-              tag.current.classList.toggle(styles.flip, p[0] > window.innerWidth - 150);
+              tag.current.classList.toggle(styles.flip, p[0] > window.innerWidth - 150 || covered(p, api.carPoint()));
             }
             const far = api?.rangePoint();
             if (range.current) { range.current.style.visibility = far ? "visible" : "hidden"; if (far) range.current.style.transform = `translate(${far[0]}px, ${far[1]}px)`; }
@@ -86,7 +88,7 @@ export default function Home({ media }) {
         } else if (beside.matches) {
           // Start where the words really end, however wide the screen is.
           const words = world.current.querySelector(`[data-step="${step}"] p`)?.getBoundingClientRect();
-          api.frame({ left: Math.min(0.62, ((words?.right ?? 0) + 40) / box.width), right: 0.98, top: 0.1, bottom: 0.92 });
+          api.frame({ left: Math.min(0.62, (words?.right ?? 0) / box.width + 0.075), right: 0.98, top: 0.1, bottom: 0.92 });
         } else api.frame({ left: 0.05, right: 0.95, top: 0.05, bottom: 0.6 });
       };
       let step = "hero";

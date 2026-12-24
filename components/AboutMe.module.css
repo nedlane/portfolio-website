@@ -21,8 +21,8 @@
 .next { margin-top: 48px; }
 
 /* ---------- a robot being wrong about the world ---------- */
-.moment { display: flex; align-items: flex-end; min-height: 150vw; padding: 0 var(--gutter) 40px; background: linear-gradient(0deg, rgb(13 15 24 / 0.92), rgb(13 15 24 / 0.8) 15rem, transparent 25rem), #2c2a2b url("/track/slam-phone-day.webp?v=3") center top / cover; color: #fff; }
-:global(.dark) .moment { background: linear-gradient(0deg, rgb(8 12 18 / 0.92), rgb(8 12 18 / 0.8) 15rem, transparent 25rem), #0d1218 url("/track/slam-phone-night.webp?v=3") center top / cover; }
+.moment { --veil: 0.95; display: flex; align-items: flex-end; min-height: 150vw; padding: 0 var(--gutter) 40px; background: linear-gradient(0deg, rgb(var(--wash) / calc(0.92 * var(--veil))), rgb(var(--wash) / calc(0.8 * var(--veil))) 15rem, transparent 25rem), var(--haze) url("/track/slam-phone-day.webp?v=4") center top / cover; color: var(--on-scene); }
+:global(.dark) .moment { background: linear-gradient(0deg, rgb(var(--wash) / calc(0.92 * var(--veil))), rgb(var(--wash) / calc(0.8 * var(--veil))) 15rem, transparent 25rem), var(--haze) url("/track/slam-phone-night.webp?v=4") center top / cover; }
 .moment p { max-width: 12em; font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
 
 @media (max-width: 599px) and (max-height: 740px) {
@@ -48,8 +48,8 @@
   .words h1 { font-size: clamp(2rem, 3.35vw, 3.375rem); line-height: 1.05; }
   .words p { margin: 1.5rem 0 2rem; font-size: 1.1875rem; }
 
-  .moment { align-items: center; min-height: 92vh; padding: 4rem var(--side); background: linear-gradient(90deg, rgb(13 15 24 / 0.86), rgb(13 15 24 / 0.66) 32%, transparent 62%), #2c2a2b url("/track/slam-day.webp?v=3") 85% center / cover; }
-  :global(.dark) .moment { background: linear-gradient(90deg, rgb(8 12 18 / 0.86), rgb(8 12 18 / 0.62) 32%, transparent 62%), #0d1218 url("/track/slam-night.webp?v=3") 85% center / cover; }
+  .moment { align-items: center; min-height: 92vh; padding: 4rem var(--side); background: linear-gradient(90deg, rgb(var(--wash) / calc(0.86 * var(--veil))), rgb(var(--wash) / calc(0.66 * var(--veil))) 32%, transparent 62%), var(--haze) url("/track/slam-day.webp?v=4") 85% center / cover; }
+  :global(.dark) .moment { background: linear-gradient(90deg, rgb(var(--wash) / calc(0.86 * var(--veil))), rgb(var(--wash) / calc(0.62 * var(--veil))) 32%, transparent 62%), var(--haze) url("/track/slam-night.webp?v=4") 85% center / cover; }
   .moment p { max-width: min(10em, 46vw); }
 }
 

@@ -15,6 +15,13 @@
   --lidar: #d2500c;
   --imu: #0a7f86;
   --gnss: #bc3277;
+  /* Over the live scene: the words, and the wash behind them. */
+  --on-scene: #14242c;
+  --rule: #b9c6cb;
+  --wash: 232 237 238;
+  --veil: 0.8;
+  --veil-words: 0.92;
+  --haze: #c1d1d9;
   --gutter: 16px;
   --page: 1240px;
   /* From the edge of the screen to where the page content starts. */
@@ -26,6 +33,12 @@
   --ink: #e6eef0;
   --ink-soft: #b1c1c8;
   --label-edge: #ffce1f;
+  --on-scene: #fff;
+  --rule: #3d515b;
+  --wash: 22 25 40;
+  --veil: 0.6;
+  --veil-words: 0.58;
+  --haze: #465877;
   --field: #12212a;
   --lidar: #ff8a4c;
   --imu: #3fc1c4;
@@ -151,7 +164,8 @@ a {
   .page-title { padding-top: 3.5rem; }
 }
 
-/* The home page runs edge to edge over a live scene that is dark in both themes. */
+/* The menu and footer on pages that run edge to edge. Over a photo the menu is white, over the live
+   scene it takes the scene's own text colour. */
 .over-scene {
   position: absolute;
   left: 0;
@@ -162,19 +176,21 @@ a {
 }
 
 .over-scene :focus-visible {
-  outline-color: #fff;
+  outline-color: currentColor;
+}
+
+.on-scene .over-scene {
+  color: var(--on-scene);
 }
 
 .above-scene {
   position: relative;
   max-width: none;
-  background: rgb(8 12 18 / 0.94);
-  color: #fff;
-  --ink-soft: #c3ccd3;
+  background: var(--ground);
 }
 
-.above-scene :focus-visible {
-  outline-color: #fff;
+.on-scene .above-scene {
+  background: rgb(var(--wash) / 0.94);
 }
 
 .over-scene > *,
